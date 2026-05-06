@@ -1,0 +1,43 @@
+﻿{
+    "name":  "Tagakaulo",
+    "classification":  "Lumad",
+    "cluster":  "Kalagan Cluster",
+    "group":  "lumad",
+    "emoji":  "🛶",
+    "overview":  "Detailed profile for Tagakaulo is being prepared.",
+    "location":  "",
+    "population":  "",
+    "language":  {
+                     "name":  "",
+                     "family":  "",
+                     "dialects":  "",
+                     "writingSystem":  ""
+                 },
+    "greetings":  {
+
+                  },
+    "cuisine":  [
+
+                ],
+    "literature":  [
+
+                   ],
+    "music":  [
+
+              ],
+    "textiles":  [
+
+                 ],
+    "attire":  [
+
+               ],
+    "dances":  [
+
+               ],
+    "visualArts":  [
+
+                   ],
+    "quizQuestions":  [
+
+                      ]
+}

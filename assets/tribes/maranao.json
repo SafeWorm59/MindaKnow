@@ -1,0 +1,85 @@
+﻿{
+  "name": "Maranao",
+  "classification": "Moro",
+  "cluster": "Danaw Cluster",
+  "group": "moro",
+  "emoji": "🪶",
+  "overview": "The Maranao are a Moro ethnolinguistic group around Lake Lanao in Mindanao, known for Darangen epic literature, okir designs, and kulintang traditions shaped by Islamic heritage.",
+  "location": "Lanao del Sur & Lanao del Norte; Lake area",
+  "population": "1.8 million (2020)",
+  "language": {
+    "name": "Maranao/Meranaw",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Danao",
+    "dialects": "none",
+    "writingSystem": "Kirim Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Maguindanaon, Iranun"
+  },
+  "greetings": {
+    "Hello": "Salam/Assalaamu Alaykum",
+    "Good morning": "Mapiya a kapipita",
+    "Good afternoon": "Mapiya a kagabi",
+    "Good evening": "Mapiya a kagagawie",
+    "How are you?": "Mapipiya ka?",
+    "I'm fine": "Mapipiya ako bo",
+    "Thank you": "Salamat/Shukran",
+    "Long time no see": "Miyathey a da tano den makapagilaya",
+    "What's your name?": "Antonaa I ngaran ka/nga?",
+    "My name is": "Aya ngaran aken na si",
+    "Goodbye": "Na gyuto"
+  },
+  "cuisine": [
+    {"name":"Piyaparan a Manok/Pindiyalokan a Manok","type":"Meal","preparation":"Saute","description":"Chicken cooked with coconut milk, turmeric, and palapa; then recooked with grated coconut."},
+    {"name":"Pater","type":"Meal","preparation":"","description":"Rice wrapped in banana leaves with savory toppings (chicken, piyaparan, kagikit)."},
+    {"name":"Palapa","type":"Condiment","preparation":"Raw (Pounded)","description":"Sakurab scallion mixed with chilies and ginger."},
+    {"name":"Riyandang/Rendang","type":"Meal","preparation":"Saute","description":"Spicy beef dish with palapa and coconut."},
+    {"name":"Inaloban a sda","type":"Meal","preparation":"Saute, and Simmer","description":"Grilled fish simmered in yellow coconut milk sauce."},
+    {"name":"Badak/Iniletha a Badak","type":"Meal","preparation":"Soup","description":"Unripe jackfruit dish in turmeric-infused broth."},
+    {"name":"Biyaring/Piyaparan a Udang","type":"Meal","preparation":"Saute","description":"Shrimp in rich coconut sauce with turmeric and spices."},
+    {"name":"Dodol","type":"Dessert","preparation":"Stirred","description":"Sweet sticky rice cake from glutinous rice flour, coconut milk, and sugar."},
+    {"name":"Browa","type":"Dessert","preparation":"Baking","description":"Soft sponge-like cake, often paired with coffee or tea."},
+    {"name":"Pakbol","type":"Dessert","preparation":"Deep frying","description":"Battered banana dessert, crispy outside and soft inside."},
+    {"name":"Tamokonsi","type":"Dessert","preparation":"Deep frying","description":"Chewy fried dessert with intertwined web-like shape."},
+    {"name":"Amik","type":"Dessert","preparation":"Deep frying","description":"Chewy delicacy from rice flour and pili, with coconut milk and sugar."},
+    {"name":"Tiyatheg","type":"Dessert","preparation":"Frying","description":"Crunchy noodle-like delicacy from rice powder and brown sugar."},
+    {"name":"Balolon","type":"Dessert","preparation":"Fried","description":"Crepe-like dessert with sweet coconut filling (known as Daral in Tausug)."},
+    {"name":"Lokatis","type":"Dessert","preparation":"Frying and Boiling","description":"Crisp and chewy flour delicacy fried and sugared; name linked to \"Look at this\" lore."},
+    {"name":"Tapay","type":"Snack","preparation":"Fermentation","description":"Fermented rice or cassava delicacy with sweet-tangy flavor."}
+  ],
+  "literature": [
+    {"name":"Darangen","type":"Epic","description":"Epic chant centered on Prince Bantugan and Maranao sultanates."},
+    {"name":"Bayok","type":"Poetic Chant","description":"Spontaneous poetic chant in formal and cultural ceremonies."},
+    {"name":"Sarsila/Tarsila","type":"Genealogy record","description":"Genealogical narratives of clan origins, marriages, and foundation myths."},
+    {"name":"Agamaniyog Folktales","type":"Folktale","description":"Traditional folktales set in Agamaniyog."}
+  ],
+  "music": [
+    {"name":"Kulintang","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Row of small laid gongs central to ensemble music."},
+    {"name":"Agung","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Large suspended gong providing resonant foundation."},
+    {"name":"Dabakan","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Single-headed drum providing rhythmic support."}
+  ],
+  "textiles": [
+    {"name":"Langkit","description":"Handwoven tapestry strip with geometric patterns and vivid colors.","category":"textile"}
+  ],
+  "attire": [
+    {"name":"Malong","description":"Versatile tubular garment used daily and in ceremonies.","category":"attire"},
+    {"name":"Landap","description":"Silk tubular garment with simpler langkit patterns for ceremonies.","category":"attire"},
+    {"name":"Gura","description":"Traditional cap with langkit design.","category":"attire"},
+    {"name":"Dyukit","description":"Enthronement headdress worn by Sultans and Datus.","category":"attire"}
+  ],
+  "dances": [
+    {"name":"Singkil","description":"Royal dance with bamboo poles and princess-prince storytelling.","function":"Courtship and Celebration","music":"Kulintang Ensemble"},
+    {"name":"Kapagapir-apir/Pagapir","description":"Graceful fan dance emphasizing kini-kini steps.","function":"Entertainment and Celebration","music":"Kulintang Ensemble"},
+    {"name":"Kappa Malong-malong","description":"Dance showcasing different styles of wearing malong.","function":"Demonstration and Celebration","music":"Kulintang ensemble"},
+    {"name":"Sagayan","description":"War dance honoring Prince Bantugan and Darangen narratives.","function":"War dance and Celebration","music":"Kulintang ensemble"}
+  ],
+  "visualArts": [
+    {"name":"Okir","description":"Flowing geometric motif style with Sarimanok, Naga, and Pako Rabong forms.","artForm":"Art Design"},
+    {"name":"Sarimanok","description":"Legendary bird motif and wood-carved art form.","artForm":"Wood Sculpture"},
+    {"name":"Panolong","description":"Carved beam projection of Torogan houses.","artForm":"Wood Carving and Architectural Ornament"},
+    {"name":"Baor","description":"Decorated treasure box with shell inlays and okir motifs.","artForm":"Wood carving and Furniture"},
+    {"name":"Kris","description":"Wavy sword used as weapon and ceremonial prop.","artForm":"Metalcraft and Wood carving"},
+    {"name":"Kampilan","description":"Long straight sword used as weapon and ceremonial prop.","artForm":"Metalcraft and Wood carving"},
+    {"name":"Antangan","description":"Carved stand supporting kulintang gongs.","artForm":"Wood carving"},
+    {"name":"Gadur","description":"Cast brass jar inlaid with silver for wedding gift presentation.","artForm":"Metalcraft"}
+  ],
+  "quizQuestions": []
+}

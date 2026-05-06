@@ -1,0 +1,80 @@
+﻿{
+  "name": "Maguindanao",
+  "classification": "Moro",
+  "cluster": "Danaw Cluster",
+  "group": "moro",
+  "emoji": "🥁",
+  "overview": "Meaning 'people of the flood plain,' the Maguindanao are a major Muslim ethnolinguistic group in the Pulangi valley, known for sultanate history, Islam, craftsmanship, and agriculture.",
+  "location": "Maguindanao del Sur and Maguindanao del Norte; Floodplains",
+  "population": "1.3 million (2020)",
+  "language": {
+    "name": "Maguindanaon",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Danao",
+    "dialects": "Ilud, Laya, and Biwangen",
+    "writingSystem": "Kirim Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Maranao, Iranun"
+  },
+  "greetings": {
+    "Hello": "Salam/Assalaamu Alaykum",
+    "Good morning": "Mapia mapita",
+    "Good noon": "Mapia maudtu",
+    "Good afternoon": "Mapia malulem",
+    "Good evening": "Mapia magabi",
+    "How are you?": "Ngin I betad engka?",
+    "I'm fine": "Mapia bun",
+    "Thank you": "Sukran",
+    "Long time no see": "Nauget tanu den dala nakapagilaya",
+    "What's your name?": "Ngin I ngala nengka?",
+    "My name is": "Ngala ku a",
+    "Goodbye": ""
+  },
+  "cuisine": [
+    {"name":"Pastil","type":"Meal","preparation":"Saute","description":"Steamed rice topped with sauteed chicken/fish/beef, wrapped in banana leaves."},
+    {"name":"Linigil","type":"Meal","preparation":"Saute","description":"Native chicken or goat curry with coconut flavor, palapa, and turmeric."},
+    {"name":"Sinina","type":"Meal","preparation":"Stew","description":"Beef/goat stew with coconut milk, potatoes, turmeric, and palapa."},
+    {"name":"Tinapayan","type":"Meal","preparation":"Saute","description":"Salted fish with fermented rice."},
+    {"name":"Plil","type":"Dessert","preparation":"Deep frying","description":"Cake-like pastry from native banana."},
+    {"name":"Bulibid","type":"Dessert","preparation":"Deep frying","description":"Twisted chewy pastry from pounded glutinous rice."},
+    {"name":"Kumkonsi","type":"Dessert","preparation":"Deep frying","description":"Chewy fried rice-flour delicacy (Tamokonsi equivalent)."},
+    {"name":"Betengan","type":"Dessert","preparation":"Boiling","description":"Chewy rice-flour balls with sweet filling and grated coconut."},
+    {"name":"Binayo a Saging","type":"Snack and Meal","preparation":"Pounding","description":"Pounded bananas with coconut and brown sugar."},
+    {"name":"Panyalam","type":"Dessert","preparation":"Deep frying","description":"Fried rice pancake with muscovado/brown sugar and coconut milk."},
+    {"name":"Bal'bed a Inti","type":"Dessert","preparation":"Steaming","description":"Dough with white/black sugar filling in banana leaf wrapping."},
+    {"name":"Wagit","type":"Dessert","preparation":"Steaming","description":"Sweet sticky rice cake with coconut milk and muscovado."}
+  ],
+  "literature": [
+    {"name":"Indarapatra and Sulayman","type":"Epic","description":"Epic narrative about brothers defeating monsters to restore Mindanao peace."},
+    {"name":"Bayuk","type":"Lyrical poetry, chanting, and storytelling","description":"Oral lyrical form expressing wisdom, love, and history."}
+  ],
+  "music": [
+    {"name":"Kulintang","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Central gong-row instrument."},
+    {"name":"Agung","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Large suspended gong with deep resonance."},
+    {"name":"Dabakan","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Single-headed drum accompaniment."},
+    {"name":"Gandingan","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Set of four hanging gongs, also used as talking gongs."},
+    {"name":"Babandil","function":"Timekeeping in ensemble","description":"Knobbed gong timekeeper played with bamboo sticks."}
+  ],
+  "textiles": [{"name":"Inaul","description":"Traditional woven cloth with patterns like panigabi, makabimban, and binaludan.","category":"textile"}],
+  "attire": [
+    {"name":"Malong","description":"Versatile tubular garment; often features Inaul design.","category":"attire"},
+    {"name":"Tubaw","description":"Square woven head-wrap signifying social standing.","category":"attire"},
+    {"name":"Tendong","description":"Women's headscarf/veil symbolizing modesty and dignity.","category":"attire"}
+  ],
+  "dances": [
+    {"name":"Silong sa Ganding","description":"Dance by four women representing gandingan gongs.","function":"Courtship and Celebration","music":"Kulintang Ensemble"},
+    {"name":"Asik","description":"Royal court dance expressing feminine grace.","function":"Courtship and Celebration","music":"Kulintang Ensemble"},
+    {"name":"Sagayan","description":"War dance depicting Datu Bantugan stories.","function":"War dance and Celebration","music":"Kulintang Ensemble"},
+    {"name":"Kadsayap","description":"Courtship dance using Sayap hat.","function":"Courtship and Celebration","music":"Kulintang ensemble"},
+    {"name":"Kadtendong","description":"Dance showcasing styles of wearing tendong.","function":"Celebration","music":"Kulintang ensemble"},
+    {"name":"Kadtubaw","description":"Dance centered on tubaw head wrap.","function":"Cultural demonstration and Celebration","music":"Kulintang ensemble"},
+    {"name":"Kambuyang","description":"Traditional fan dance of grace and elegance.","function":"Cultural demonstration and Celebration","music":"Kulintang ensemble"},
+    {"name":"Dulang","description":"Courtship/thanksgiving dance around talam and tudong.","function":"Cultural demonstration and Celebration","music":"Kulintang ensemble"},
+    {"name":"Kappa malong-malong","description":"Dance showing versatility of Inaul malong.","function":"Cultural demonstration and Celebration","music":"Kulintang ensemble"}
+  ],
+  "visualArts": [
+    {"name":"Kampilan","description":"Single-edged sword symbolizing warrior rank.","artForm":"Metalcraft (Weaponry)"},
+    {"name":"Talam","description":"Engraved brass tray for Kanduli and royal gatherings.","artForm":"Metalcraft / Basketry"},
+    {"name":"Antangan","description":"Carved kulintang frame with okir motifs.","artForm":"Woodcraft / Furniture"},
+    {"name":"Sinilatan","description":"Decorative ceremonial umbrella for weddings/processions.","artForm":"Textile Craft / Ceremonial Art"}
+  ],
+  "quizQuestions": []
+}

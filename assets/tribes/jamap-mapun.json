@@ -1,0 +1,56 @@
+﻿{
+  "name": "Jama Mapun",
+  "classification": "Moro",
+  "cluster": "Sama-Bajaw Cluster",
+  "group": "moro",
+  "emoji": "⛵",
+  "overview": "Jama Mapun are a Sama-speaking group known as the Sama of the West, with a transition from maritime-nomadic life to settled agriculture and trade links.",
+  "location": "Mapun Island (Cagayan de Sulu), Tawi-tawi",
+  "population": "600,000~",
+  "language": {
+    "name": "Pullun Mapun (Sama Mapun)",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Sama-Bajaw -> Borneo Coast Bajaw",
+    "dialects": "none",
+    "writingSystem": "Jawi Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Sama-Bajaw (Yakan, Sinama Diliya, Sinama Dilaut)"
+  },
+  "greetings": {"Hello":"Salam/Helu","Good morning":"Hap subu","Good noon":"Hap luhul","Good afternoon":"Hap kohap","Good evening":"Hap sangem","How are you?":"Magano-ano na kew?","I'm fine":"Hap du isab/Marayaw du","Thank you":"Magsukul","Long time no see":"Taha' na waktu eh kita'","What's your name?":"Sine on nu?","My name is":"On ku si","Goodbye":"Mag-onat na aku/Pajalan na aku"},
+  "cuisine": [
+    {"name":"Sinigapuna","type":"Meal/Staple","preparation":"Steaming/Boiling","description":"Turmeric-colored festive rice served in rituals and feasts."},
+    {"name":"Putu / Kinuha","type":"Staple","preparation":"Steaming","description":"Steamed grated cassava cakes used as rice alternative."},
+    {"name":"Oko-oko","type":"Meal","preparation":"Boiling","description":"Spiced rice cooked in sea urchin shell."},
+    {"name":"Ja / Lokot-lokot","type":"Snack/Dessert","preparation":"Deep frying","description":"Crispy golden-brown rice flour snack roll."},
+    {"name":"Panyam/Panyalam","type":"Dessert/Snack","preparation":"Deep frying","description":"Fried rice pancake with lacy edges."}
+  ],
+  "literature": [
+    {"name":"Kana-kanahan ni Uruhan","type":"Oral Legend","description":"Ancestral legends and myths, including island origin stories."},
+    {"name":"Lunsay Lyrics","type":"Poetic Chant","description":"Poetic verses used in Lunsay dance and courtship."},
+    {"name":"Salsila","type":"Genealogical Poem","description":"Genealogical poem recited in weddings and gatherings."},
+    {"name":"Iko-Iko","type":"Didactic Oral Tradition","description":"Oral teachings on moral values, religion, and social harmony."}
+  ],
+  "music": [
+    {"name":"Kulintang","function":"Festivals, Wedding","description":"Set of bossed gongs for weddings and cultural festivals."},
+    {"name":"Agung","function":"Communication/Signal","description":"Large gongs used for signaling and community calls."}
+  ],
+  "textiles": [
+    {"name":"Baluy/Tepo","description":"Renowned pandan mats with complex geometric design.","category":"textile"},
+    {"name":"Buras","description":"Large handwoven rattan mat stitched and painted in collaborative process.","category":"textile"},
+    {"name":"Lakapan Lapi","description":"Bamboo strip floor mat used in Lunsay dance with percussive sound.","category":"textile"},
+    {"name":"Habi-Sama","description":"Handwoven textiles with geometric motifs for ceremonial use.","category":"textile"}
+  ],
+  "attire": [
+    {"name":"Pangalay Dress","description":"Ornate long-sleeved attire for women in performances.","category":"attire"},
+    {"name":"Barong Mapun","description":"Men's shirt from indigenous fabric used in weddings.","category":"attire"},
+    {"name":"Koko Poteh","description":"White burial cloth in Islamic funerary practice.","category":"attire"}
+  ],
+  "dances": [
+    {"name":"Lunsay","description":"Iconic dance with circular/spiral stamping and chanting.","function":"Weddings, Courtship","music":"Vocal Chanting and Stamping"},
+    {"name":"Pangalay","description":"Graceful dance with slow fluid hand movement.","function":"Celebration","music":"Kulintang"},
+    {"name":"Sambulawan","description":"Ceremonial storytelling dance with historical/folkloric themes.","function":"Ceremonial","music":"Gongs and Drums"}
+  ],
+  "visualArts": [
+    {"name":"Ukkil","description":"Floral/leaf-like carvings on house eaves and tools.","artForm":"Decorative Art"},
+    {"name":"Sunduk","description":"Wooden grave markers with male/female distinct forms.","artForm":"Woodcarving/Funerary Art"}
+  ],
+  "quizQuestions": []
+}

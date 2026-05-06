@@ -1,0 +1,70 @@
+﻿{
+  "name": "Sama",
+  "classification": "Moro",
+  "cluster": "Sama-Bajaw Cluster",
+  "group": "moro",
+  "emoji": "🚤",
+  "overview": "Sama or Sama Diliya are land-oriented, indigenous, and predominantly Islamic Sama people in the Tawi-Tawi archipelago.",
+  "location": "Tawi-tawi",
+  "population": "500,000~",
+  "language": {
+    "name": "Sinama (Diliya)",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Sama-Bajaw",
+    "dialects": "Central Sinama (Sama Sibutu'), Southern Sinama (Sama Simunul), and Northern Sinama (Sama Balangingi)",
+    "writingSystem": "Jawi Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Yakan, Bajau laut"
+  },
+  "greetings": {
+    "Hello": "Salam/Helu",
+    "Good morning": "Hap subu",
+    "Good noon": "Hap luhul",
+    "Good afternoon": "Hap kohap",
+    "Good evening": "Hap sangem",
+    "How are you?": "Innan kabar nu?/Magano-ano na kew?",
+    "I'm fine": "Hap du isab/Marayaw du",
+    "Thank you": "Magsukul",
+    "Long time no see": "Dugay na kita' nion/Taha' na waktu",
+    "What's your name?": "Sine on nu?",
+    "My name is": "On ku si",
+    "Goodbye": "Mag-onat na aku/Pajalan na aku"
+  },
+  "cuisine": [
+    {"name":"Pyanggang","type":"Meal","preparation":"Grilling and Simmering","description":"Dish of chicken or fish rubbed with charred coconut paste and spices, giving a smoky black flavor."},
+    {"name":"Tiula Itum","type":"Meal","preparation":"Soup/Simmering","description":"Beef or goat soup flavored with burnt coconut, ginger, turmeric, and lemongrass."},
+    {"name":"Sianglag","type":"Staple","preparation":"Toasting/Dry Sauteing","description":"Toasted grated cassava used as long-lasting travel food or staple side dish."},
+    {"name":"Ja/Lokot-lokot","type":"Dessert/Snack","preparation":"Deep frying","description":"Mesh-like crispy roll from ground rice and brown sugar batter, often for festivals and weddings."},
+    {"name":"Oko-oko","type":"Meal (Pocket Meal)","preparation":"Boiling","description":"Spiced rice cooked inside sea urchin shell, infused with sea urchin flavor."},
+    {"name":"Pali Kambing","type":"Dessert/Snack","preparation":"Deep frying","description":"Sweet deep-fried banana balls made from mashed ripe bananas, flour, and sugar."},
+    {"name":"Juwalan","type":"Snack","preparation":"Deep frying","description":"Banana snack dipped in flour-water mixture and fried, common in gatherings."},
+    {"name":"Baulo","type":"Dessert","preparation":"Baking","description":"Small flower-shaped sponge cake served during Maulud and weddings."},
+    {"name":"Panyalam/Panyam","type":"Dessert","preparation":"Deep frying","description":"Fried rice pancake known for lacy edges."}
+  ],
+  "literature": [
+    {"name":"Kissa","type":"Historical Narrative","description":"Long narrative chronicles about sultans, Islam, and historical events in Sama communities."},
+    {"name":"Parang Sabil","type":"Heroic Ballad","description":"Epic ballad about heroes resisting colonizers with themes of bravery and martyrdom."}
+  ],
+  "music": [
+    {"name":"Kulintangan","function":"Festivals, Weddings, Healing Rituals","description":"Set of small gongs with rhythmic patterns unique to Sama."},
+    {"name":"Gabbang","function":"Social Gatherings, Courtship","description":"Bamboo xylophone for social entertainment and traditional songs."},
+    {"name":"Biula","function":"Entertainment","description":"Traditional four-stringed violin used to accompany singers in social events."}
+  ],
+  "textiles": [
+    {"name":"Bunga-sama","description":"Specific Sama weaving design with geometric patterns inspired by nature/celestial forms.","category":"textile"},
+    {"name":"Habi-Sama","description":"General term for Sama handwoven cloth used for sashes and decorative pieces.","category":"textile"}
+  ],
+  "attire": [
+    {"name":"Badu Biatawi","description":"Tight-fitting blouse for women with gold buttons and wrap-around skirt.","category":"attire"},
+    {"name":"Sablay","description":"Loose long-sleeved upper garment for women in silk/fine cotton.","category":"attire"}
+  ],
+  "dances": [
+    {"name":"Igal","description":"Fundamental Sama dance with graceful wave-like arm motion and finger hyper-extension.","function":"Celebration, Social Gathering","music":"Kulintangan or Gabbang"},
+    {"name":"Igal Tariray","description":"Fast-paced Igal variation often with bamboo castanets or clapping.","function":"Entertainment","music":"Gabbang"},
+    {"name":"Igal Janggay","description":"Igal variation where dancers wear long curved metal fingernails.","function":"Ceremonial / Performance","music":"Kulintangan or Gabbang"}
+  ],
+  "visualArts": [
+    {"name":"Ukkil","description":"Fluid, leaf-like decorative carving on house eaves, grave markers, and tool handles.","artForm":"Wood Carving / Decorative Art"},
+    {"name":"Sunduk","description":"Elaborate wooden grave markers with distinct male/female forms.","artForm":"Funerary Art"},
+    {"name":"Tepo","description":"Pandan mat weaving known for vibrant colors and complex striping patterns.","artForm":"Weaving / Basketry"}
+  ],
+  "quizQuestions": []
+}

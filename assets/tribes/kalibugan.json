@@ -1,0 +1,59 @@
+﻿{
+  "name": "Kalibugan",
+  "classification": "Moro",
+  "cluster": "Subanen Cluster",
+  "group": "moro",
+  "emoji": "🌾",
+  "overview": "Kolibugan are an Islamized Subanen subgroup in Zamboanga Peninsula, with mixed Subanen-Moro heritage and coastal farming-fishing livelihoods.",
+  "location": "Zamboanga peninsula; Coastal",
+  "population": "50,000~",
+  "language": {
+    "name": "Kolibugan (Western Subanon)",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippines -> Greater Central Philippine -> Subanen",
+    "dialects": "none",
+    "writingSystem": "Jawi (Historically), Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Subanen languages, Sinama, Tausug (loanword-rich contact)"
+  },
+  "greetings": {},
+  "cuisine": [
+    {"name":"Thimu","type":"Snack","preparation":"Steaming","description":"Ritual cone-shaped sticky rice cake wrapped in medicinal leaves."},
+    {"name":"Tsuman","type":"Snack/Dessert","preparation":"Steaming","description":"Rich coconut delicacy wrapped in banana leaves."},
+    {"name":"Panyalam","type":"Dessert/Snack","preparation":"Deep frying","description":"Fried rice pancake essential in Islamic holidays and weddings."},
+    {"name":"Goat Tiyula Itum","type":"Meal","preparation":"Stewing","description":"Black stew influenced by Tausug cuisine, often for celebrations."}
+  ],
+  "literature": [
+    {"name":"Guman","type":"Epic Oral Tradition","description":"Prestigious epic chants recounting heroic ancestors."},
+    {"name":"Ambahan","type":"Poetry","description":"Poetic sung/recited verse expressing emotion and wisdom."}
+  ],
+  "music": [
+    {"name":"Kulintang","function":"Festive Gatherings","description":"Set of eight small gongs for weddings and Kanduli."},
+    {"name":"Durangan (Dabakan)","function":"Festive gatherings","description":"Animal-skin drum accompanying kulintang."},
+    {"name":"Gandingan","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Set of hanging talking gongs."},
+    {"name":"Agung","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Large suspended gong with deep resonance."}
+  ],
+  "textiles": [
+    {"name":"Dlahu Dlai","description":"Traditional men's attire with symbolic motifs like eagle and shield.","category":"attire"},
+    {"name":"Dlahu Dlibun","description":"Traditional women's attire with intricate cuts and designs.","category":"attire"},
+    {"name":"Baru / Limbuton","description":"Tight long-sleeved blouse with embroidery and beads.","category":"attire"},
+    {"name":"Putung / Thulapuk","description":"Headdress with status-signifying positioning.","category":"attire"},
+    {"name":"Salampe","description":"Shoulder sash/garment completing formal ensemble.","category":"attire"},
+    {"name":"Salwal / Khawes","description":"Traditional men's loose trousers (short/long variants).","category":"attire"},
+    {"name":"Tapis / Gampik","description":"Women's wrap skirt worn below the knee.","category":"attire"},
+    {"name":"Therung","description":"Traditional women's head cover for daily and ritual use.","category":"attire"},
+    {"name":"Tubao","description":"Multicolored woven scarf/headcloth worn by youth and children.","category":"attire"},
+    {"name":"Pheleheb","description":"Decorative leader sash/front garment with symbolic embroidery.","category":"attire"}
+  ],
+  "attire": [],
+  "dances": [
+    {"name":"Thalek","description":"Ritual dance with rhythmic stepping and hand movement.","function":"Social/Ritual","music":"Gongs and Drums"},
+    {"name":"Sohten","description":"War dance using shields and swords; strength and deity communication motif.","function":"Ceremonial/Warrior Dance","music":"Rapid Drumming/Gongs"},
+    {"name":"Dumadel","description":"Joyful rhythmic harvest celebration dance.","function":"Harvest Celebration","music":"Kulintang"},
+    {"name":"Buklog","description":"Elaborate thanksgiving ritual dance on raised platform.","function":"Ritual","music":"Drum"},
+    {"name":"Sabay","description":"Courtship/togetherness dance using munsala cloth symbolism.","function":"Courtship","music":"Kulintangan and Drum"}
+  ],
+  "visualArts": [
+    {"name":"Pagaspas","description":"Hanging tassel art worn by Kolibugan and Subanen communities.","artForm":"Weaving"},
+    {"name":"Suba","description":"River motif recurring in Subanen-inspired visual designs.","artForm":"Motif"}
+  ],
+  "quizQuestions": []
+}

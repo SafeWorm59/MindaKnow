@@ -1,0 +1,57 @@
+﻿{
+  "name": "Kagan",
+  "classification": "Moro",
+  "cluster": "Kalagan Cluster",
+  "group": "moro",
+  "emoji": "🛶",
+  "overview": "Kagan are an Islamized subgroup of Mandaya-Mansaka peoples in Davao Gulf lowlands, primarily agricultural and historically linked to Maguindanaon influence.",
+  "location": "Davao Region (Scattered)",
+  "population": "130,000~",
+  "language": {
+    "name": "Kinagan",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Mandayan -> Mansakan -> Western Mansakan",
+    "dialects": "none",
+    "writingSystem": "Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Tagakaulo, Mandayan"
+  },
+  "greetings": {},
+  "cuisine": [
+    {"name":"Sinigapuna","type":"Festive Staple","preparation":"Steaming/Boiling","description":"Turmeric yellow rice central to Kanduli feasts."},
+    {"name":"Amik","type":"Snack/Dessert","preparation":"Deep frying","description":"Delicate bird's nest-style fried snack from rice batter."},
+    {"name":"Tinapayan","type":"Side Dish/Appetizer","preparation":"Fermenting","description":"Fermented fish seasoned with rice and turmeric."},
+    {"name":"Panyalam","type":"Dessert/Snack","preparation":"Deep frying","description":"Sweet fried rice pancake with lacy edges."},
+    {"name":"Nilotuan","type":"Meal","preparation":"Bamboo Roasting/Steaming","description":"Chicken or fish cooked inside bamboo with ginger and coconut milk."}
+  ],
+  "literature": [
+    {"name":"Salsila (Gugud)","type":"Genealogical History","description":"Genealogical narrative of datus and blended indigenous-Islamic origins."},
+    {"name":"Daman","type":"Poetic Oral Tradition","description":"Poetic proverbs and symbolic speech for courtship and negotiations."},
+    {"name":"Bayok","type":"Narrative Chant","description":"Chanted verses on heroism and love."},
+    {"name":"Amanat","type":"Moral/Social Teaching","description":"Didactic teachings on adat and Islamic morality."}
+  ],
+  "music": [
+    {"name":"Kulintang","function":"Festivals, Weddings","description":"Primary melodic gong-row instrument for Kanduli and weddings."},
+    {"name":"Agung","function":"Communication/Rhythm","description":"Large deep-rimmed gongs used for rhythm and village signaling."},
+    {"name":"Kudyapi","function":"Entertainment/Courtship","description":"Two-stringed lute used in storytelling and courtship."}
+  ],
+  "textiles": [
+    {"name":"Dagmay","description":"Abaca ikat cloth historically used by Kagan before shifts to trade cloth.","category":"textile"},
+    {"name":"Lumbit","description":"Beadwork for blouse collars and cuffs.","category":"textile"},
+    {"name":"Sawal","description":"Loose silk/cotton trousers for men and women.","category":"textile"}
+  ],
+  "attire": [
+    {"name":"Badu","description":"Traditional fitted blouse for women with bright colors and brass/coin details.","category":"attire"},
+    {"name":"Kandit","description":"Handwoven waist sash used to secure sawal.","category":"attire"}
+  ],
+  "dances": [
+    {"name":"Kasag","description":"Ritual dance named after bell-adorned shield, often by balyan healers.","function":"Ritual","music":"Kulitang, and Bells (within kasag)"},
+    {"name":"Kagan Wedding Dance","description":"Graceful bride-groom dance influenced by Sagayan with softer coastal movement.","function":"Wedding Ceremony","music":"Kulintang"},
+    {"name":"Saut","description":"War dance depicting protection of coastal villages.","function":"Ceremonial","music":"Gongs and Drums"}
+  ],
+  "visualArts": [
+    {"name":"Suwat","description":"Decorative wooden comb with beads, mirror pieces, and horsehair.","artForm":"Woodcarving"},
+    {"name":"Balyog","description":"Traditional beaded earring.","artForm":"Bead craft"},
+    {"name":"Lampad","description":"Traditional beaded necklace/neckpiece.","artForm":"Bead craft"},
+    {"name":"Tikos (Leglets)","description":"Rattan-fiber leglets believed to strengthen and protect legs.","artForm":"Bead craft"}
+  ],
+  "quizQuestions": []
+}

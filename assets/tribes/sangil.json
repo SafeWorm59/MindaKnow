@@ -1,0 +1,50 @@
+﻿{
+  "name": "Sangil",
+  "classification": "Moro",
+  "cluster": "Sangir Cluster",
+  "group": "moro",
+  "emoji": "🪸",
+  "overview": "Sangil are a maritime Moro group linked to Sangihe origins, recognized in the Philippines for long-standing seafaring, kinship ties, and Islamic tradition.",
+  "location": "Sarangani Province",
+  "population": "130,000~",
+  "language": {
+    "name": "Sangi/Sangirese",
+    "family": "Austronesian -> Malayo-Polynesian -> Sangiric",
+    "dialects": "Sarangani Sangil, and Sangihe",
+    "writingSystem": "Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Sangiric languages (Talaud, Bantik, and Toratan)"
+  },
+  "greetings": {},
+  "cuisine": [
+    {"name":"Sagu / Tabaro","type":"Staple","preparation":"Boiling/Baking","description":"Sago palm starch staple prepared as porridge or dry cakes."},
+    {"name":"Tinansang","type":"Snack/Staple","preparation":"Boiling/Mashing","description":"Mashed boiled banana/cassava with grated coconut and sugar."},
+    {"name":"Panyalam","type":"Dessert/Snack","preparation":"Deep frying","description":"Fried rice cake prepared for feasts and weddings."}
+  ],
+  "literature": [
+    {"name":"Sasahara","type":"Maritime Oral Tradition","description":"Sea-chant/secret fisher language for safe voyages and nature communication."},
+    {"name":"Salsila","type":"Genealogical History","description":"Oral genealogies tracing migration from Sangihe to Mindanao."}
+  ],
+  "music": [
+    {"name":"Tagonggong","function":"Ritual, Celebration","description":"Traditional Sangil drum central to dance and ritual music."},
+    {"name":"Kulintang","function":"Festivals, Weddings","description":"Adopted gong ensemble with fast rhythmic Sangil style."},
+    {"name":"Bambu / Pahiing","function":"Entertainment/Leisure","description":"Bamboo flutes/percussion for leisure and serenades."}
+  ],
+  "textiles": [
+    {"name":"Sawal / Saluwal","description":"Loose trousers for men, practical for sea life and festivities.","category":"attire"},
+    {"name":"Laku Tepu","description":"Long-sleeved tunic/gown for men and women.","category":"attire"},
+    {"name":"Pote","description":"Headscarf/bandana tied by status or function.","category":"attire"},
+    {"name":"Sablay","description":"Women's loose sash/shoulder cloth for formal events.","category":"attire"}
+  ],
+  "attire": [],
+  "dances": [
+    {"name":"Gunde","description":"Graceful slow dance with fan gestures, often by women.","function":"Celebration/Welcome","music":"Tagonggong and Gongs"},
+    {"name":"Alabadiri","description":"Formal variation of gunde dance in dress attire.","function":"Celebrations","music":"Tagonggong and Gongs"},
+    {"name":"Masamper","description":"Community dance with intricate footwork and colorful costumes.","function":"Thanksgiving","music":"Tagonggong"}
+  ],
+  "visualArts": [
+    {"name":"Bininta","description":"Traditional outrigger boat-building craft with carved prows.","artForm":"Maritime Craft"},
+    {"name":"Pandaca","description":"Screwpine mat weaving with geometric patterns.","artForm":"Weaving"},
+    {"name":"Buli","description":"Beadwork decorating Laku Tepu edges and headgear.","artForm":"Bead Craft"}
+  ],
+  "quizQuestions": []
+}

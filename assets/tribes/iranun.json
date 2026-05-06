@@ -1,0 +1,37 @@
+﻿{
+  "name": "Iranun",
+  "classification": "Moro",
+  "cluster": "Danaw Cluster",
+  "group": "moro",
+  "emoji": "⚓",
+  "overview": "The Iranun (Iraun/Illanun) are a Moro ethnolinguistic group known as skilled seafarers and traders, closely related to Maranao and Maguindanao cultures.",
+  "location": "Scattered across Zamboanga, Lanao, and Maguindanao provinces; Coastal areas",
+  "population": "250,000",
+  "language": {
+    "name": "Iranun",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Danao",
+    "dialects": "none",
+    "writingSystem": "Kirim Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Maguindanaon, Maranao"
+  },
+  "greetings": {
+    "Hello": "Salam/Assalaamu Alaykum",
+    "How are you?": "Ib'atadiyan",
+    "What's your name?": "'Ntuna I ngaran ningka",
+    "My name is": "Ngaran ko si"
+  },
+  "cuisine": [
+    {"name":"Paster","type":"Meal","preparation":"Saute","description":"Steamed rice wrapped in banana leaves with savory toppings; Iranun versions often use fish (kagikit)."},
+    {"name":"Tipas","type":"Snack","preparation":"Frying","description":"Sweet crunchy chip-like delicacy made from flour, sugar, and often eggs."},
+    {"name":"Tiyula Itum","type":"Meal","preparation":"Braising","description":"Braised beef/goat black soup using charred coconut."}
+  ],
+  "literature": [
+    {"name":"Indarapatra and Sulayman","type":"Epic","description":"Epic narrative shared across Danaw peoples."}
+  ],
+  "music": [],
+  "textiles": [],
+  "attire": [],
+  "dances": [],
+  "visualArts": [],
+  "quizQuestions": []
+}

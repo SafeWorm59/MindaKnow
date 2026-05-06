@@ -1,0 +1,73 @@
+﻿{
+  "name":"Tausug",
+  "classification":"Moro",
+  "cluster":"Tausug Cluster",
+  "group":"moro",
+  "emoji":"⚔️",
+  "overview":"Tausug are a predominantly Muslim Austronesian group of the Sulu Archipelago, known as the people of the current and linked to the Sulu Sultanate.",
+  "location":"Sulu",
+  "population":"1.8 million",
+  "language":{
+    "name":"Bahasa sug/Sinug",
+    "family":"Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Visayan -> South Visayan",
+    "dialects":"none",
+    "writingSystem":"Jawi Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility":"Butuanon, Surigaonon"
+  },
+  "greetings":{
+    "Hello":"Assalaamu Alaykum",
+    "Good morning":"Marayaw maynaat",
+    "Good afternoon":"Marayaw mahapun",
+    "Good evening":"Marayaw dum",
+    "How are you?":"Maunu-unu nakaw?",
+    "I'm fine":"Marayaw da",
+    "Thank you":"Magsukul",
+    "Long time no see":"Malugay na kita uway nakapagkita",
+    "What's your name?":"Hisiyu in ngan mu?",
+    "My name is":"In ngan ku",
+    "Goodbye":""
+  },
+  "cuisine":[
+    {"name":"Tiyula itum","type":"Meal","preparation":"Braising","description":"Black beef/goat soup with charred coconut."},
+    {"name":"Piyanggang Manok","type":"Meal","preparation":"Grilling","description":"Chicken with pamapa and burnt coconut powder."},
+    {"name":"Beef Piassak","type":"Meal","preparation":"Braising","description":"Beef in coconut milk and spices."},
+    {"name":"Satti","type":"Meal","preparation":"Grilling","description":"Grilled skewers with sweet-spicy sauce and rice."},
+    {"name":"Lokot-Lokot / Jaa","type":"Snack","preparation":"Frying","description":"Crispy deep-fried rice flour snack."},
+    {"name":"Daral","type":"Snack","preparation":"Pan-fry/Griddling","description":"Crepe with sweetened grated coconut."},
+    {"name":"Putli Mandi","type":"Snack","preparation":"Steaming","description":"Steamed rice cakes with coconut filling."},
+    {"name":"Pamapa","type":"Condiment","preparation":"Saute","description":"Spice paste with turmeric, ginger, garlic, shallots."}
+  ],
+  "literature":[
+    {"name":"Parang Sabil Kissa","type":"Ballad","description":"Metrical romances of heroism and martyrdom."},
+    {"name":"Kissa","type":"Narratives","description":"Narratives including salsila, creation and origin stories, and folktales."},
+    {"name":"Tarasul","type":"Poetry","description":"Rhyming verses for moral advice and love."}
+  ],
+  "music":[
+    {"name":"Kulintangan","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Row of small laid gongs."},
+    {"name":"Gandang","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Traditional cylindrical drum."},
+    {"name":"Agong","function":"Social celebrations, Cultural ceremonies","description":"Large metal gong."},
+    {"name":"Gabbang","function":"Social celebrations, Courtship, Cultural ceremonies","description":"Bamboo xylophone."},
+    {"name":"Biyula","function":"Social celebrations, and Cultural ceremonies","description":"Local violin-like instrument."}
+  ],
+  "textiles":[
+    {"name":"Pis Syabit","description":"Handwoven square cloth with bright geometric patterns.","category":"textile"},
+    {"name":"Kandit","description":"Traditional sash or belt, sometimes beaded.","category":"textile"}
+  ],
+  "attire":[
+    {"name":"Badu","description":"Tight-fitting long-sleeved blouse for women.","category":"attire"},
+    {"name":"Badu Lapi","description":"Short fitted jacket for men.","category":"attire"},
+    {"name":"Sawal","description":"Loose trousers worn under badu/badu lapi.","category":"attire"}
+  ],
+  "dances":[
+    {"name":"Pangalay","description":"Slow graceful dance with flexible hand movements.","function":"Social gatherings, Weddings, and Celebrations","music":"Kulintang Ensemble"},
+    {"name":"Pangalay ha Agong","description":"Pangalay variation performed atop a large gong.","function":"Festivities, and Celebrations","music":"Kulintang ensemble"},
+    {"name":"Pangasik","description":"Dramatic dance of female attendant to a royal figure.","function":"Royal ceremonies","music":"Kulintang Ensemble"}
+  ],
+  "visualArts":[
+    {"name":"Ukkil (Okir)","description":"Curvilinear plant-based decorative style adapted by Tausug.","artForm":"Wood Carving / Decorative Art"},
+    {"name":"Sunduk","description":"Carved grave marker with symbolic motifs.","artForm":"Wood Carving / Funerary Art"},
+    {"name":"Sakayan","description":"Traditional decorated boat with carved motifs.","artForm":"Wood Carving / Boat Ornamentation"},
+    {"name":"Tutup","description":"Circular plate cover from coconut and buri leaves.","artForm":"Basketry / Decorative Craft"}
+  ],
+  "quizQuestions":[]
+}

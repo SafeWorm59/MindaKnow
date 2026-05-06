@@ -1,0 +1,70 @@
+﻿{
+  "name":"Yakan",
+  "classification":"Moro",
+  "cluster":"Sama-Bajaw Cluster",
+  "group":"moro",
+  "emoji":"🧵",
+  "overview":"Yakan are an indigenous Muslim ethnolinguistic group of Basilan, known for intricate weaving, vibrant clothing, and agricultural life.",
+  "location":"Basilan, bits in Zamboanga",
+  "population":"200,000~",
+  "language":{
+    "name":"Yakan/Yakan Sinupan",
+    "family":"Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Sama-Bajaw",
+    "dialects":"none",
+    "writingSystem":"Jawi Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility":"Sinama (Sama, Badjao)"
+  },
+  "greetings":{
+    "Hello":"Salam/Ohah",
+    "Good afternoon":"kohap",
+    "How are you?":"Sainge ru kite?/Ku ingge' ro kew",
+    "I'm fine":"Hapdu' isab",
+    "Thank you":"Magsukul",
+    "What's your name?":"Sine alen nu?",
+    "My name is":"En ku si",
+    "Goodbye":"Maas salam"
+  },
+  "cuisine":[
+    {"name":"Panyalam/Panyam","type":"Dessert/Snack","preparation":"Deep frying","description":"Traditional fried rice cake with lacy edges."},
+    {"name":"Ja/Lokot-lokot","type":"Dessert","preparation":"Deep frying","description":"Crunchy mesh-like rice flour delicacy."},
+    {"name":"Dulang","type":"Meal (Platter)","preparation":"Steaming and Sauteing","description":"Ceremonial platter with yellow rice and side dishes."},
+    {"name":"Nasi' Kuning","type":"Meal","preparation":"Steaming","description":"Turmeric yellow rice for festivities."},
+    {"name":"Kilawin Sda","type":"Side Dish","preparation":"Raw (Marinated)","description":"Fresh fish salad in vinegar/citrus with spices."},
+    {"name":"Lasa","type":"Meal","preparation":"Boiling/Simmering","description":"Spicy noodle soup similar to laksa."}
+  ],
+  "literature":[
+    {"name":"Kata-kata","type":"Oral Folk Tradition","description":"Storytelling/proverb tradition preserving history and morals."},
+    {"name":"Untukun","type":"Riddles","description":"Metaphorical puzzles for social bonding."}
+  ],
+  "music":[
+    {"name":"Kwintangan Kayu","function":"Festival, and Rituals","description":"Five wooden logs instrument traditionally played by women."},
+    {"name":"Tuntungan","function":"Rituals, Festivities, Weddings","description":"Earthenware jar instrument for celebrations."},
+    {"name":"Tagunggo","function":"Festivals, Weddings, Rituals","description":"Brass gong ensemble, often with war dance."},
+    {"name":"Gabbang","function":"Social gatherings, Personal entertainment","description":"Bamboo xylophone."},
+    {"name":"Kulaing","function":"Courtship, Solo performance","description":"Bamboo jaw's harp."}
+  ],
+  "textiles":[
+    {"name":"Tennun","description":"General Yakan handweaving art with complex geometry.","category":"textile"},
+    {"name":"Bunga Sama","description":"Pattern inspired by python skin/floral symmetry.","category":"textile"},
+    {"name":"Pussuk Labbung","description":"Saw-tooth border pattern symbolizing mountains/bamboo.","category":"textile"}
+  ],
+  "attire":[
+    {"name":"Badu Lapi","description":"Long-sleeved jacket with gold buttons.","category":"attire"},
+    {"name":"Sawal","description":"Traditional tight-fitting trousers with striped pola.","category":"attire"},
+    {"name":"Kandit","description":"Long red waist sash.","category":"attire"},
+    {"name":"Saputangan","description":"Intricate square headcloth, difficult to weave.","category":"attire"}
+  ],
+  "dances":[
+    {"name":"Tumahik","description":"Rhythmic war dance with shield and spear/kris.","function":"Ritual and Demonstration of Bravery","music":"Tagunggo (Gong Ensemble)"},
+    {"name":"Paunjalay","description":"Slow graceful hand movements, sometimes with janggay.","function":"Wedding Ceremonies","music":"Tagunggo"},
+    {"name":"Pansak","description":"Traditional wedding dance with deliberate graceful movement.","function":"Wedding Ceremony and Celebration","music":"Tagunggo (Gong Ensemble)"}
+  ],
+  "visualArts":[
+    {"name":"Pussuk Labbung","description":"Sawtooth geometric motif in weaving and carving.","artForm":"Geometric Motif / Textile & Wood Design"},
+    {"name":"Sunduk","description":"Carved wooden grave markers with gendered forms.","artForm":"Wood Carving / Funerary Art"},
+    {"name":"Tanyak-tanyak","description":"Wedding face painting with rice-flour patterns.","artForm":"Body Art / Ceremonial Painting"},
+    {"name":"Tutup Hoss","description":"Decorated cone-shaped food cover for feasts.","artForm":"Basketry / Decorative Craft"},
+    {"name":"Luma' Ornamentation","description":"Geometric carvings and woven panels in houses.","artForm":"Architectural Carving"}
+  ],
+  "quizQuestions":[]
+}

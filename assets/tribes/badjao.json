@@ -1,0 +1,69 @@
+﻿{
+  "name": "Badjao (Sama Dilaut)",
+  "classification": "Moro",
+  "cluster": "Sama-Bajaw Cluster",
+  "group": "moro",
+  "emoji": "🌊",
+  "overview": "The Badjao or Bajau are indigenous maritime communities known as Sama Dilaut or Sea Gypsies, traditionally living in houseboats or stilt settlements in the Sulu region.",
+  "location": "Tawi-tawi, Sulu, and Basilan",
+  "population": "600,000~",
+  "language": {
+    "name": "Sinama (Sama Dilaut)",
+    "family": "Austronesian -> Malayo-Polynesian -> Philippine -> Greater Central Philippine -> Sama-Bajaw",
+    "dialects": "Sea Sama (Sama Dilaut), Shore Sama (Sama Bihing), and Inland Sama (Sama Gimbahanun)",
+    "writingSystem": "Jawi Script (Historically) & Latin Alphabet (Modern)",
+    "mutualIntelligibility": "Sama-Bajaw (Yakan, Sinama Diliya)"
+  },
+  "greetings": {
+    "Hello": "Salam/Helu",
+    "Good morning": "Hap subu",
+    "Good noon": "Hap luhul",
+    "Good afternoon": "Hap kohap",
+    "Good evening": "Hap sangem",
+    "How are you?": "Magano-ano na kew?",
+    "I'm fine": "Hap du isab/Marayaw du",
+    "Thank you": "Magsukul",
+    "Long time no see": "Taha' na waktu eh kita'",
+    "What's your name?": "Sine on nu?",
+    "My name is": "On ku si",
+    "Goodbye": "Mag-onat na aku/Pajalan na aku"
+  },
+  "cuisine": [
+    {"name":"Piyanggang Dilaut","type":"Meal","preparation":"Grilling/Simmering","description":"Fish rubbed with charred coconut paste and spices."},
+    {"name":"Kiyampao","type":"Meal/Staple","preparation":"Drying and Grilling","description":"Dried stingray or shark meat, often grilled or sauteed."},
+    {"name":"Sianglag","type":"Staple","preparation":"Toasting/Dry Sauteing","description":"Toasted grated cassava as rice alternative."},
+    {"name":"Ja / Lokot-lokot","type":"Snack/Dessert","preparation":"Deep frying","description":"Crispy golden rice flour nest-like snack."},
+    {"name":"Oko-oko","type":"Meal (Pocket Meal)","preparation":"Boiling","description":"Spiced rice stuffed in sea urchin shell."},
+    {"name":"Tayum / Tehe'-tehe'","type":"Delicacy","preparation":"Raw/Fresh","description":"Fresh sea urchin gonads eaten raw."},
+    {"name":"Agahl-agahl","type":"Side Dish/Salad","preparation":"Blanching/Marinating","description":"Seaweed salad with vinegar, ginger, onion, and chili."},
+    {"name":"Panyalam","type":"Dessert/Snack","preparation":"Deep frying","description":"Fried rice pancake with raised center and frilly edges."},
+    {"name":"Tompe / Tampi","type":"Staple/Snack","preparation":"Shallow frying","description":"Fried mashed cassava patties."}
+  ],
+  "literature": [
+    {"name":"Kata-kata","type":"Oral Epic/Folklore","description":"Oral narratives about heroes, sea spirits, and origins."},
+    {"name":"Iko-Iko","type":"Didactic Oral Tradition / Moral Narrative","description":"Moral oral tradition emphasizing social harmony and values."}
+  ],
+  "music": [
+    {"name":"Tagunggo","function":"Festivals, Rituals","description":"Rhythmic gong music used with Igal dance and events."},
+    {"name":"Gabbang","function":"Entertainment, Social Gatherings","description":"Bamboo xylophone central to Sama melodies."},
+    {"name":"Biula","function":"Accompaniment/Social Events","description":"Traditional violin with a wavering tone."}
+  ],
+  "textiles": [
+    {"name":"Lepa-lepa Art","description":"Decorative boat carvings treated as identity fabric of sea culture.","category":"craft"},
+    {"name":"Hapi-Sama","description":"Simple colorful cloth for sashes and headbands.","category":"textile"}
+  ],
+  "attire": [
+    {"name":"Pataho","description":"Traditional tube skirt or sarong for ease of movement on boats.","category":"attire"},
+    {"name":"Badu Lapi","description":"Collarless shirt for men paired with loose trousers (sawwal).","category":"attire"}
+  ],
+  "dances": [
+    {"name":"Igal","description":"Dance mimicking sea movement and seabird flight with flexible wrist and finger motion.","function":"Social/Celebratory","music":"Kulintangan or Gabbang"},
+    {"name":"Igal Janggay","description":"Igal variation with long curved metal fingernails.","function":"Performance/Ritual","music":"Gabbang"},
+    {"name":"Igal Limbayan","description":"Slow soulful version emphasizing swaying arm movement.","function":"Traditional Performance","music":"Gabbang"}
+  ],
+  "visualArts": [
+    {"name":"Ukkil","description":"Leaf-like carving motifs on boats, markers, and household items.","artForm":"Wood Carving"},
+    {"name":"Sunduk","description":"Wooden grave markers carved with ukkil motifs.","artForm":"Funerary Art"}
+  ],
+  "quizQuestions": []
+}
