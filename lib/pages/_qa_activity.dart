@@ -10,13 +10,13 @@ class QAActivity extends StatefulWidget {
   final Map<String, dynamic>? question;
 
   const QAActivity({
-    Key? key,
+    super.key,
     required this.onAnswer,
     required this.answered,
     required this.setAnswered,
     required this.themeColor,
     this.question,
-  }) : super(key: key);
+  });
 
   @override
   State<QAActivity> createState() => QAActivityState();
@@ -25,28 +25,15 @@ class QAActivity extends StatefulWidget {
 class QAActivityState extends State<QAActivity> {
   int? picked;
   int correctIdx = 0;
-  List<dynamic> options = [];
 
   @override
   void initState() {
     super.initState();
-    _initQuestion();
-  }
-
-  void _initQuestion() {
-    if (widget.question != null &&
-        widget.question!['options'] != null &&
-        widget.question!['correct'] != null) {
-      options = List<dynamic>.from(widget.question!['options'] as List);
-      final correct = widget.question!['correct'] as String;
+    if (widget.question != null && widget.question!['options'] != null) {
+      final options = widget.question!['options'] as List<dynamic>;
+      final correct = widget.question!['correct'];
       correctIdx = options.indexOf(correct);
-      if (correctIdx < 0) {
-        // correct not in options, fall back to defaults
-        correctIdx = math.Random().nextInt(4);
-        options = ['Choice A', 'Choice B', 'Choice C', 'Choice D'];
-      }
     } else {
-      options = ['Bahay', 'Lupa', 'Tubig', 'Bulan'];
       correctIdx = math.Random().nextInt(4);
     }
   }
@@ -62,9 +49,6 @@ class QAActivityState extends State<QAActivity> {
 
   @override
   Widget build(BuildContext context) {
-    final questionText = widget.question != null && widget.question!['question'] != null
-        ? widget.question!['question'] as String
-        : 'What is "house" in this tribe\'s language?';
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -85,14 +69,14 @@ class QAActivityState extends State<QAActivity> {
             ),
             const SizedBox(height: 10),
             Text(
-              questionText,
+              widget.question?['question'] ?? 'What is "house" in this tribe language?',
               style: Theme.of(
                 context,
               ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
-            ...List.generate(options.length, (i) {
+            ...List.generate(4, (i) {
               final state = picked == null
                   ? null
                   : i == correctIdx
@@ -105,32 +89,32 @@ class QAActivityState extends State<QAActivity> {
                 child: ElevatedButton(
                   onPressed: state != null ? null : () => choose(i),
                   style: ButtonStyle(
-                    padding: MaterialStateProperty.all(
+                    padding: WidgetStateProperty.all(
                       const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                     ),
-                    shape: MaterialStateProperty.all(
+                    shape: WidgetStateProperty.all(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
-                    backgroundColor: MaterialStateProperty.resolveWith(
+                    backgroundColor: WidgetStateProperty.resolveWith(
                       (states) {
-                        if (state == true) return Colors.green.withOpacity(0.8);
-                        if (state == false) return Colors.red.withOpacity(0.8);
-                        if (states.contains(MaterialState.disabled)) {
-                          return widget.themeColor.withOpacity(0.5);
+                        if (state == true) return Colors.green.withValues(alpha: 0.8);
+                        if (state == false) return Colors.red.withValues(alpha: 0.8);
+                        if (states.contains(WidgetState.disabled)) {
+                          return widget.themeColor.withValues(alpha: 0.5);
                         }
                         return widget.themeColor;
                       },
                     ),
-                    foregroundColor: MaterialStateProperty.all(Colors.white),
-                    textStyle: MaterialStateProperty.all(
+                    foregroundColor: WidgetStateProperty.all(Colors.white),
+                    textStyle: WidgetStateProperty.all(
                       const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
-                    overlayColor: MaterialStateProperty.resolveWith(
+                    overlayColor: WidgetStateProperty.resolveWith(
                       (states) {
-                        if (states.contains(MaterialState.pressed)) {
-                          return AppTheme.primary.withOpacity(0.15);
+                        if (states.contains(WidgetState.pressed)) {
+                          return AppTheme.primary.withValues(alpha: 0.15);
                         }
                         return null;
                       },
@@ -141,17 +125,21 @@ class QAActivityState extends State<QAActivity> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: AppTheme.primary.withOpacity(0.1),
+                          color: AppTheme.primary.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: Text(
-                          '${String.fromCharCode(65 + i)}',
+                          String.fromCharCode(65 + i),
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
-                        child: Text(options[i].toString()),
+                        child: Text(
+                          widget.question != null && widget.question!['options'] != null
+                              ? (widget.question!['options'] as List<dynamic>)[i]
+                              : 'Choice ${i + 1}: ${["Bahay", "Lupa", "Tubig", "Bulan"][i]}',
+                        ),
                       ),
                       if (state != null) const SizedBox(width: 12),
                       if (state == true)

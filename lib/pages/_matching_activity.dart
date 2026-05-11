@@ -9,12 +9,12 @@ class MatchingActivity extends StatefulWidget {
   final Map<String, dynamic>? question;
 
   const MatchingActivity({
-    Key? key,
+    super.key,
     required this.onAnswer,
     required this.answered,
     required this.themeColor,
     this.question,
-  }) : super(key: key);
+  });
 
   @override
   State<MatchingActivity> createState() => MatchingActivityState();
@@ -167,7 +167,7 @@ class MatchingActivityState extends State<MatchingActivity> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(20),
@@ -183,15 +183,15 @@ class MatchingActivityState extends State<MatchingActivity> {
               color: AppTheme.mutedForeground,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           Text(
             isPanning
                 ? 'Drag the line to connect to the matching native word.'
                 : 'Press and drag from an English dot to connect.',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 10),
+            style: Theme.of(context).textTheme.bodySmall,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -209,31 +209,31 @@ class MatchingActivityState extends State<MatchingActivity> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: List.generate(
                               pairs.length,
-                              (i) => Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 4),
+                              (i) => SizedBox(
+                                height: 68,
                                 child: Row(
                                   children: [
                                     Expanded(
                                       child: Container(
-                                        width: 80,
-                                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                                        padding: const EdgeInsets.all(14),
                                         decoration: BoxDecoration(
-                                          color: AppTheme.primary.withOpacity(0.06),
-                                          borderRadius: BorderRadius.circular(10),
+                                          color: AppTheme.primary.withValues(alpha: 0.06),
+                                          borderRadius: BorderRadius.circular(16),
                                           border: Border.all(color: AppTheme.border),
                                         ),
+                                        alignment: Alignment.center,
                                         child: Text(
                                           pairs[i][0],
                                           style: Theme.of(context)
                                               .textTheme
-                                              .bodySmall,
+                                              .titleMedium,
                                           textAlign: TextAlign.center,
-                                          maxLines: 1,
+                                          maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
+                                    const SizedBox(width: 12),
                                     GestureDetector(
                                       onPanStart: (details) {
                                         final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
@@ -250,8 +250,8 @@ class MatchingActivityState extends State<MatchingActivity> {
                                       onPanEnd: (_) => _endPan(),
                                       child: Container(
                                         key: leftDotKeys[i],
-                                        width: 24,
-                                        height: 24,
+                                        width: 28,
+                                        height: 28,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
                                           border: Border.all(
@@ -261,7 +261,7 @@ class MatchingActivityState extends State<MatchingActivity> {
                                             width: 2,
                                           ),
                                           color: leftToRight.containsKey(i)
-                                              ? Colors.green.withOpacity(0.35)
+                                              ? Colors.green.withValues(alpha: 0.35)
                                               : isPanning && panningLeft == i
                                                   ? AppTheme.primary
                                                   : Colors.transparent,
@@ -274,7 +274,7 @@ class MatchingActivityState extends State<MatchingActivity> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 24),
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -282,21 +282,16 @@ class MatchingActivityState extends State<MatchingActivity> {
                               pairs.length,
                               (i) {
                                 final isConnected = leftToRight.values.contains(i);
-                                final connectedLeft = leftToRight.entries
-                                    .firstWhere(
-                                      (entry) => entry.value == i,
-                                      orElse: () => const MapEntry(-1, -1),
-                                    );
-                                return Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 4),
+                                return SizedBox(
+                                  height: 68,
                                   child: Row(
                                     children: [
                                       GestureDetector(
                                         onTap: isConnected ? () => _removeConnection(i) : null,
                                         child: Container(
                                           key: rightDotKeys[i],
-                                          width: 24,
-                                          height: 24,
+                                          width: 28,
+                                          height: 28,
                                           decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             border: Border.all(
@@ -306,28 +301,28 @@ class MatchingActivityState extends State<MatchingActivity> {
                                               width: 2,
                                             ),
                                             color: isConnected
-                                                ? Colors.green.withOpacity(0.35)
+                                                ? Colors.green.withValues(alpha: 0.35)
                                                 : Colors.transparent,
                                           ),
                                         ),
                                       ),
-                                      const SizedBox(width: 8),
+                                      const SizedBox(width: 12),
                                       Expanded(
                                         child: Container(
-                                          width: 80,
-                                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                                          padding: const EdgeInsets.all(14),
                                           decoration: BoxDecoration(
-                                            color: AppTheme.primary.withOpacity(0.06),
-                                            borderRadius: BorderRadius.circular(10),
+                                            color: AppTheme.primary.withValues(alpha: 0.06),
+                                            borderRadius: BorderRadius.circular(16),
                                             border: Border.all(color: AppTheme.border),
                                           ),
+                                          alignment: Alignment.center,
                                           child: Text(
                                             pairs[rightOrder[i]][1],
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .bodySmall,
+                                                .titleMedium,
                                             textAlign: TextAlign.center,
-                                            maxLines: 1,
+                                            maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),

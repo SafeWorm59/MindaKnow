@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze lib/pages/widgets/compare_dialog.dart)",
+      "Bash(/c/Users/Admin/AppData/Local/Flutter/flutter/bin/flutter analyze lib/pages/widgets/compare_dialog.dart)",
+      "Bash(where flutter)",
+      "Bash(dir /s /b pubspec.yaml)",
+      "Bash(findstr /i \"flutter\\\\|dart\")",
+      "Bash(flutter analyze lib/pages/tribe_detail_screen.dart)",
+      "Bash(set PATH=%PATH%)",
+      "Bash(C:FlutterProjectsflutterbin)",
+      "Bash(cmd /c \"flutter analyze lib\\\\pages\\\\tribe_detail_screen.dart\")",
+      "Bash(cmd /c \"flutter analyze lib\\\\pages\\\\tribe_detail_screen.dart 2>&1\")",
+      "Bash(mkdir -p c:/FlutterProjects/mindaknow/assets/images/island-map)",
+      "Bash(cp c:/FlutterProjects/mindaknow/mindanao-trails-main/src/assets/ph-luzon.png c:/FlutterProjects/mindaknow/mindanao-trails-main/src/assets/ph-visayas.png c:/FlutterProjects/mindaknow/mindanao-trails-main/src/assets/ph-mindanao.png c:/FlutterProjects/mindaknow/assets/images/island-map/)",
+      "Bash(flutter analyze lib/pages/home_screen.dart lib/pages/cluster_detail_screen.dart lib/pages/group_selection_screen.dart lib/pages/widgets/item_card.dart)",
+      "Bash(grep -n \"GestureDetector\\\\|return\\\\|child:\\\\|\\);\\\\|}$\")"
+    ]
+  }
+}

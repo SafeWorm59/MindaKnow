@@ -24,6 +24,7 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
   bool answered = false;
   bool finished = false;
   Map<String, dynamic>? result;
+  Map<String, dynamic>? currentQuestion; // cached per step
   Timer? _timer;
 
   Map<String, int> _quizStats = {
@@ -154,7 +155,7 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
   Map<String, dynamic> _generateWordPickQuestion(TribeData t) {
     // Pick 4 native words from greetings values as correct, add English as distractors
     final nativeWords = t.greetings.values
-        .where((w) => w.isNotEmpty)
+        .where((w) => w.trim().isNotEmpty)
         .take(4)
         .toList()..shuffle(math.Random());
     final englishDistractors = ['House', 'Water', 'Tree', 'Fire', 'Food', 'Sky', 'Moon', 'Stone'];
@@ -200,14 +201,15 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
   }
 
   void next(int points) {
-    setState(() {
-      score += points;
-      answered = false;
-    });
+    score += points;
+    answered = false;
     if (step + 1 >= activities.length) {
       _finish();
     } else {
-      setState(() => step++);
+      setState(() {
+        step++;
+        currentQuestion = null; // clear cache so next question generates fresh
+      });
     }
   }
 
@@ -316,6 +318,7 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
                         score = 0;
                         time = 60;
                         finished = false;
+                        currentQuestion = null;
                         _shuffleAndPickTribes();
                         _startTimer();
                       }),
@@ -358,14 +361,15 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
 
         final tribeData = snapshot.data!;
 
-        // Generate Q&A question from tribe data
-        Map<String, dynamic>? currentQuestion;
-        if (activity == 'qa') {
-          currentQuestion = _generateQAQuestion(tribeData);
-        } else if (activity == 'matching') {
-          currentQuestion = _generateMatchingQuestion(tribeData);
-        } else if (activity == 'wordpick') {
-          currentQuestion = _generateWordPickQuestion(tribeData);
+        // Generate question once when step changes
+        if (currentQuestion == null) {
+          if (activity == 'qa') {
+            currentQuestion = _generateQAQuestion(tribeData);
+          } else if (activity == 'matching') {
+            currentQuestion = _generateMatchingQuestion(tribeData);
+          } else if (activity == 'wordpick') {
+            currentQuestion = _generateWordPickQuestion(tribeData);
+          }
         }
 
         return Scaffold(
@@ -467,7 +471,7 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
                         vertical: 10,
                       ),
                       decoration: BoxDecoration(
-                        color: AppTheme.primary.withOpacity(0.1),
+                        color: AppTheme.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Column(
@@ -503,7 +507,7 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
                 decoration: BoxDecoration(
                   color: AppTheme.cardBackground,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppTheme.primary.withOpacity(0.2)),
+                  border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
                 ),
                 child: Row(
                   children: [

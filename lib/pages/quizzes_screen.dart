@@ -243,7 +243,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                                       gradient: LinearGradient(
                                         begin: Alignment.bottomCenter,
                                         end: Alignment.topCenter,
-                                        colors: [Colors.black.withOpacity(0.5), Colors.transparent],
+                                        colors: [Colors.black.withValues(alpha: 0.5), Colors.transparent],
                                       ),
                                       borderRadius: BorderRadius.circular(28),
                                     ),
@@ -261,7 +261,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                                           Container(
                                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                             decoration: BoxDecoration(
-                                              color: Colors.white.withOpacity(0.2),
+                                              color: Colors.white.withValues(alpha: 0.2),
                                               borderRadius: BorderRadius.circular(20),
                                             ),
                                             child: Text(
@@ -292,7 +292,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                                           Text(
                                             quiz['subtitle'],
                                             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                              color: Colors.white.withOpacity(0.95),
+                                              color: Colors.white.withValues(alpha: 0.95),
                                               fontSize: 14,
                                               fontWeight: FontWeight.w600,
                                             ),
@@ -301,7 +301,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                                           Text(
                                             '5 activities · 60s timer',
                                             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                              color: Colors.white.withOpacity(0.8),
+                                              color: Colors.white.withValues(alpha: 0.8),
                                               fontSize: 12,
                                               fontWeight: FontWeight.w700,
                                             ),
@@ -335,7 +335,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                       width: isActive ? 32 : 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: isActive ? AppTheme.primary : AppTheme.mutedForeground.withOpacity(0.4),
+                        color: isActive ? AppTheme.primary : AppTheme.mutedForeground.withValues(alpha: 0.4),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -407,12 +407,12 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [AppTheme.primary.withOpacity(0.05), AppTheme.gold.withOpacity(0.05)],
+                    colors: [AppTheme.primary.withValues(alpha: 0.05), AppTheme.gold.withValues(alpha: 0.05)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppTheme.primary.withOpacity(0.2), width: 2),
+                  border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2), width: 2),
                   boxShadow: [AppTheme.cardShadow],
                 ),
                 child: Row(
@@ -420,7 +420,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppTheme.primary.withOpacity(0.1),
+                        color: AppTheme.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(Icons.timer, color: AppTheme.primary, size: 24),
@@ -593,7 +593,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.primary.withOpacity(0.05),
+                    color: AppTheme.primary.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
@@ -622,7 +622,7 @@ class _QuizzesScreenState extends State<QuizzesScreen> with TickerProviderStateM
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.primary.withOpacity(0.05),
+                    color: AppTheme.primary.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(

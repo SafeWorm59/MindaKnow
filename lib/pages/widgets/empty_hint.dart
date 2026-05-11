@@ -12,15 +12,15 @@ class EmptyHint extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border.withOpacity(0.5), width: 2, style: BorderStyle.solid, strokeAlign: BorderSide.strokeAlignInside),
-        color: AppTheme.cardBackground.withOpacity(0.2),
+        border: Border.all(color: AppTheme.border.withValues(alpha: 0.5), width: 2),
+        color: AppTheme.cardBackground.withValues(alpha: 0.2),
       ),
       child: Text(
         text,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
           fontStyle: FontStyle.italic,
-          color: AppTheme.mutedForeground.withOpacity(0.7),
+          color: AppTheme.mutedForeground.withValues(alpha: 0.7),
         ),
       ),
     );

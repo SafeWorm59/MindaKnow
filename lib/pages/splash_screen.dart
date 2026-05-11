@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../app/theme/app_theme.dart';
+import '../data/user_data_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -34,8 +35,16 @@ class _SplashScreenState extends State<SplashScreen>
 
     _animationController.forward();
 
-    Future.delayed(const Duration(milliseconds: 2200), () {
-      if (mounted) {
+    Future.delayed(const Duration(milliseconds: 2200), () async {
+      if (!mounted) return;
+
+      // New user → onboarding, returning user → home
+      final data = await UserDataService.loadUserData();
+      if (!mounted) return;
+
+      if (data.firstVisit) {
+        context.go('/onboarding');
+      } else {
         context.go('/home');
       }
     });
@@ -70,13 +79,13 @@ class _SplashScreenState extends State<SplashScreen>
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: AppTheme.primary.withOpacity(0.4),
+                          color: AppTheme.primary.withValues(alpha: 0.4),
                           blurRadius: 24,
                           spreadRadius: 0,
                         ),
                       ],
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.language_rounded,
                       size: 92,
                       color: Colors.white,

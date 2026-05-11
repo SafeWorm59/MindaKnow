@@ -8,11 +8,12 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   Heart, MapPin, Users, BookOpenText, Languages, Utensils, Music, Shirt,
-  Sparkles, Palette, Volume2,
+  Sparkles, Palette, Volume2, GitCompareArrows,
 } from "lucide-react";
 import { loadUser, recordVisit, toggleFavorite } from "@/data/userStore";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { CompareDialog } from "@/components/CompareDialog";
 
 type Accent = "primary" | "jalapeno" | "gold" | "cerulean" | "lumad";
 
@@ -89,6 +90,7 @@ const TribeDetail = () => {
   const tribe = id ? getTribe(id) : undefined;
   const content = id ? getTribeContent(id) : undefined;
   const [fav, setFav] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(false);
 
   useEffect(() => {
     if (!tribe) return;
@@ -144,13 +146,23 @@ const TribeDetail = () => {
                 <p className="text-[11px] font-extrabold uppercase tracking-widest opacity-80">{tribe.cluster} Cluster</p>
                 <h2 className="font-display text-3xl font-extrabold mt-0.5">{tribe.name}</h2>
               </div>
-              <button
-                onClick={() => { const newF = toggleFavorite(tribe.id); setFav(newF); toast(newF ? "Added to favorites" : "Removed from favorites"); }}
-                className="rounded-full bg-white/15 p-2.5 backdrop-blur transition-smooth hover:scale-110"
-                aria-label="Favorite"
-              >
-                <Heart className={cn("h-5 w-5", fav && "fill-gold text-gold")} strokeWidth={2.4} />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setCompareOpen(true)}
+                  className="flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-2 backdrop-blur transition-smooth hover:scale-105 hover:bg-white/30"
+                  aria-label="Compare"
+                >
+                  <GitCompareArrows className="h-4 w-4" strokeWidth={2.6} />
+                  <span className="text-xs font-extrabold uppercase tracking-wider">Compare</span>
+                </button>
+                <button
+                  onClick={() => { const newF = toggleFavorite(tribe.id); setFav(newF); toast(newF ? "Added to favorites" : "Removed from favorites"); }}
+                  className="rounded-full bg-white/15 p-2.5 backdrop-blur transition-smooth hover:scale-110"
+                  aria-label="Favorite"
+                >
+                  <Heart className={cn("h-5 w-5", fav && "fill-gold text-gold")} strokeWidth={2.4} />
+                </button>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl bg-white/15 px-3 py-2 backdrop-blur">
@@ -304,6 +316,12 @@ const TribeDetail = () => {
           <Users className="h-4 w-4" /> {content ? "Cultural data verified" : "Cultural data coming soon"}
         </div>
       </div>
+      <CompareDialog
+        open={compareOpen}
+        onOpenChange={setCompareOpen}
+        baseTribe={tribe}
+        variant={isMoro ? "jalapeno" : "lumad"}
+      />
     </AppShell>
   );
 };

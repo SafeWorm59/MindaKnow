@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import '../../pages/splash_screen.dart';
+import '../../pages/onboarding_screen.dart';
 import '../../pages/home_screen.dart';
 import '../../pages/group_selection_screen.dart';
 import '../../pages/cluster_detail_screen.dart';
@@ -15,6 +16,10 @@ class AppRouter {
       GoRoute(
         path: '/',
         builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
         path: '/home',

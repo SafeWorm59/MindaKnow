@@ -5,20 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { LogOut, Star, MapPin, Trophy, Languages, BookOpen, User as UserIcon } from "lucide-react";
+import { LogOut, Star, Trophy, Languages, BookOpen, User as UserIcon } from "lucide-react";
 import { loadUser, saveUser } from "@/data/userStore";
 import { allTribes, getTribe } from "@/data/tribes";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-
-const ethnicities = [
-  { id: "moro", label: "Moro", color: "bg-jalapeno text-jalapeno-foreground" },
-  { id: "lumad", label: "Lumad", color: "bg-maroon-bright text-primary-foreground" },
-  { id: "visayan", label: "Visayan", color: "bg-cerulean text-cerulean-foreground" },
-  { id: "tagalog", label: "Tagalog", color: "bg-gold text-gold-foreground" },
-  { id: "ilocano", label: "Ilocano", color: "bg-primary text-primary-foreground" },
-  { id: "other", label: "Other", color: "bg-muted text-muted-foreground" },
-];
+import { PhilippinesTribePicker } from "@/components/PhilippinesTribePicker";
 
 const Profile = () => {
   const [user, setUser] = useState(loadUser());
@@ -137,7 +129,7 @@ const Profile = () => {
 
       {/* Onboarding dialog */}
       <Dialog open={open} onOpenChange={(v) => { if (user.name && user.ethnicity) setOpen(v); }}>
-        <DialogContent className="rounded-3xl border-2 border-primary/30 max-w-sm">
+        <DialogContent className="rounded-3xl border-2 border-primary/30 max-w-md max-h-[92vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl font-extrabold text-primary">Welcome! 👋</DialogTitle>
             <DialogDescription className="font-semibold">
@@ -155,26 +147,10 @@ const Profile = () => {
               />
             </div>
             <div>
-              <label className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-2 block flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5" /> Pick your ethnicity
+              <label className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-2 block">
+                Pick your tribe from the map
               </label>
-              <div className="grid grid-cols-3 gap-2">
-                {ethnicities.map((e) => (
-                  <button
-                    key={e.id}
-                    onClick={() => setEthnicity(e.id)}
-                    className={cn(
-                      "rounded-xl px-2 py-3 text-xs font-extrabold transition-smooth border-2",
-                      ethnicity === e.id
-                        ? cn(e.color, "border-primary scale-105 shadow-tribal")
-                        : "border-border bg-card text-foreground hover:border-primary"
-                    )}
-                  >
-                    {e.label}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-2 text-[11px] text-muted-foreground italic">A cute Philippine map picker is on the way.</p>
+              <PhilippinesTribePicker selected={ethnicity} onSelect={setEthnicity} />
             </div>
             <Button
               onClick={submit}

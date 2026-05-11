@@ -102,7 +102,7 @@ class AppDrawer extends StatelessWidget {
                   Text(
                     'Discover Mindanao Tribes',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                       fontSize: 12,
                     ),
                   ),
@@ -199,7 +199,7 @@ class _DrawerDropdownState extends State<_DrawerDropdown> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
+                    color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -404,7 +404,7 @@ class BottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppTheme.cardBackground.withOpacity(0.95),
+        color: AppTheme.cardBackground.withValues(alpha: 0.95),
         border: const Border(
           top: BorderSide(color: AppTheme.border, width: 0.5),
         ),

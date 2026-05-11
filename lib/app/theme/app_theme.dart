@@ -166,21 +166,21 @@ class AppTheme {
 
   // Shadow styles
   static BoxShadow get tribalShadow => BoxShadow(
-    color: const Color(0xFF4A1128).withOpacity(0.35),
+    color: const Color(0xFF4A1128).withValues(alpha: 0.35),
     blurRadius: 28,
     offset: const Offset(0, 12),
     spreadRadius: -10,
   );
 
   static BoxShadow get softShadow => BoxShadow(
-    color: const Color(0xFF4A1128).withOpacity(0.18),
+    color: const Color(0xFF4A1128).withValues(alpha: 0.18),
     blurRadius: 14,
     offset: const Offset(0, 4),
     spreadRadius: -4,
   );
 
   static BoxShadow get cardShadow => BoxShadow(
-    color: const Color(0xFF554D3A).withOpacity(0.15),
+    color: const Color(0xFF554D3A).withValues(alpha: 0.15),
     blurRadius: 10,
     offset: const Offset(0, 2),
     spreadRadius: -2,

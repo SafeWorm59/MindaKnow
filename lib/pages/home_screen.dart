@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'dart:math';
 import '../data/user_data_service.dart';
+import '../data/tribe_data.dart';
 import '../app/widgets/app_shell.dart';
 import '../app/theme/app_theme.dart';
 
@@ -32,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
     {'id': 'tausug', 'name': 'Tausug', 'cluster': 'Tausug', 'group': 'moro'},
     {'id': 'sama', 'name': 'Sama', 'cluster': 'Sama-Bajaw', 'group': 'moro'},
     {'id': 'badjao', 'name': 'Badjao', 'cluster': 'Sama-Bajaw', 'group': 'moro'},
-    {'id': 'jamap-mapun', 'name': 'Jamap Mapun', 'cluster': 'Sama-Bajaw', 'group': 'moro'},
+    {'id': 'jama-mapun', 'name': 'Jamap Mapun', 'cluster': 'Sama-Bajaw', 'group': 'moro'},
     {'id': 'yakan', 'name': 'Yakan', 'cluster': 'Sama-Bajaw', 'group': 'moro'},
     {'id': 'kagan', 'name': 'Kagan', 'cluster': 'Kalagan', 'group': 'moro'},
     {'id': 'sangil', 'name': 'Sangil', 'cluster': 'Sangir', 'group': 'moro'},
@@ -215,7 +216,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         });
                       },
                       backgroundColor: AppTheme.muted,
-                      selectedColor: AppTheme.primary.withOpacity(0.2),
+                      selectedColor: AppTheme.primary.withValues(alpha: 0.2),
                       side: BorderSide(
                         color: isSelected ? AppTheme.primary : AppTheme.border,
                         width: isSelected ? 2 : 1,
@@ -523,8 +524,9 @@ class _HomeScreenState extends State<HomeScreen> {
         Row(
           children: [
             Expanded(
-              child: GestureDetector(
+              child: _AnimatedCard(
                 onTap: () => context.push('/moro'),
+                isMoro: true,
                 child: Container(
                   height: 180,
                   decoration: BoxDecoration(
@@ -549,7 +551,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               begin: Alignment.bottomCenter,
                               end: Alignment.topCenter,
                               colors: [
-                                Colors.black.withOpacity(0.4),
+                                Colors.black.withValues(alpha: 0.4),
                                 Colors.transparent,
                               ],
                             ),
@@ -563,24 +565,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 6),
-                              decoration: BoxDecoration(
-                                color: AppTheme.gold,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                'MORO',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelSmall
-                                    ?.copyWith(
-                                      color: AppTheme.primary,
-                                      fontSize: 10,
-                                    ),
-                              ),
-                            ),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -594,7 +578,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         shadows: [
                                           Shadow(
                                             color: Colors.black
-                                                .withOpacity(0.3),
+                                                .withValues(alpha: 0.3),
                                             blurRadius: 4,
                                           ),
                                         ],
@@ -607,7 +591,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       .textTheme
                                       .bodySmall
                                       ?.copyWith(
-                                        color: Colors.white.withOpacity(0.8),
+                                        color: Colors.white.withValues(alpha: 0.8),
                                         fontSize: 11,
                                       ),
                                 ),
@@ -623,8 +607,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: GestureDetector(
+              child: _AnimatedCard(
                 onTap: () => context.push('/lumad'),
+                isMoro: false,
                 child: Container(
                   height: 180,
                   decoration: BoxDecoration(
@@ -649,7 +634,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               begin: Alignment.bottomCenter,
                               end: Alignment.topCenter,
                               colors: [
-                                Colors.black.withOpacity(0.4),
+                                Colors.black.withValues(alpha: 0.4),
                                 Colors.transparent,
                               ],
                             ),
@@ -663,24 +648,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 6),
-                              decoration: BoxDecoration(
-                                color: AppTheme.lumadYellow,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                'LUMAD',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelSmall
-                                    ?.copyWith(
-                                      color: AppTheme.lumadBlack,
-                                      fontSize: 10,
-                                    ),
-                              ),
-                            ),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -694,7 +661,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         shadows: [
                                           Shadow(
                                             color: Colors.black
-                                                .withOpacity(0.3),
+                                                .withValues(alpha: 0.3),
                                             blurRadius: 4,
                                           ),
                                         ],
@@ -707,7 +674,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       .textTheme
                                       .bodySmall
                                       ?.copyWith(
-                                        color: Colors.white.withOpacity(0.8),
+                                        color: Colors.white.withValues(alpha: 0.8),
                                         fontSize: 11,
                                       ),
                                 ),
@@ -737,7 +704,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 120,
+          height: 80,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: _popularTribes.length,
@@ -750,98 +717,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   right: 12,
                   left: index == 0 ? 0 : 0,
                 ),
-                child: GestureDetector(
+                child: _QuickAccessCard(
+                  tribeId: tribe['id']!,
+                  tribeName: tribe['name']!,
+                  isMoro: isMoro,
                   onTap: () => context.push('/tribe/${tribe['id']}'),
-                  child: Container(
-                    width: 200,
-                    decoration: BoxDecoration(
-                      gradient: isMoro
-                          ? AppTheme.jalapenovGradient
-                          : AppTheme.lumadGradient,
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [AppTheme.tribalShadow],
-                    ),
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: Opacity(
-                            opacity: 0.2,
-                            child: CustomPaint(
-                              painter: isMoro
-                                  ? _FloralPatternPainter()
-                                  : _DiamondPatternPainter(),
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      tribe['group'].toUpperCase(),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelSmall
-                                          ?.copyWith(
-                                            color: Colors.white
-                                                .withOpacity(0.8),
-                                            fontSize: 9,
-                                          ),
-                                    ),
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          tribe['name'],
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .headlineSmall
-                                              ?.copyWith(
-                                                color: Colors.white,
-                                                fontSize: 18,
-                                              ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          tribe['notable'],
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall
-                                              ?.copyWith(
-                                                color: Colors.white
-                                                    .withOpacity(0.8),
-                                                fontSize: 11,
-                                              ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.15),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Text(
-                                  tribe['emoji'],
-                                  style: const TextStyle(fontSize: 24),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ),
               );
             },
@@ -859,7 +739,7 @@ class _HomeScreenState extends State<HomeScreen> {
       'tausug': 'Tausug',
       'sama': 'Sama',
       'badjao': 'Badjao',
-      'jamap-mapun': 'Jamap Mapun',
+      'jama-mapun': 'Jamap Mapun',
       'yakan': 'Yakan',
       'kagan': 'Kagan',
       'sangil': 'Sangil',
@@ -969,13 +849,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     final tribeName = _getTribeName(tribeId);
                     return Padding(
                       padding: EdgeInsets.only(right: 12),
-                      child: GestureDetector(
+                      child: _AnimatedCard(
                         onTap: () => context.push('/tribe/$tribeId'),
                         child: Container(
                           width: 140,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              colors: [AppTheme.primary, AppTheme.primary.withOpacity(0.7)],
+                              colors: [AppTheme.primary, AppTheme.primary.withValues(alpha: 0.7)],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [AppTheme.cardShadow],
@@ -1017,11 +897,322 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+class _QuickAccessCard extends StatefulWidget {
+  final String tribeId;
+  final String tribeName;
+  final bool isMoro;
+  final VoidCallback onTap;
+
+  const _QuickAccessCard({
+    required this.tribeId,
+    required this.tribeName,
+    required this.isMoro,
+    required this.onTap,
+  });
+
+  @override
+  State<_QuickAccessCard> createState() => _QuickAccessCardState();
+}
+
+class _QuickAccessCardState extends State<_QuickAccessCard>
+    with SingleTickerProviderStateMixin {
+  TribeData? _tribeData;
+  bool _loading = true;
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadTribeData();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 100),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadTribeData() async {
+    final data = await getTribeData(widget.tribeId);
+    if (mounted) {
+      setState(() {
+        _tribeData = data;
+        _loading = false;
+      });
+    }
+  }
+
+  void _onTapDown(TapDownDetails details) => _controller.forward();
+  void _onTapUp(TapUpDetails details) {
+    _controller.reverse();
+    widget.onTap();
+  }
+  void _onTapCancel() => _controller.reverse();
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: _onTapDown,
+      onTapUp: _onTapUp,
+      onTapCancel: _onTapCancel,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return Transform.scale(
+            scale: _scaleAnimation.value,
+            child: child,
+          );
+        },
+        child: Container(
+          width: 168,
+          decoration: BoxDecoration(
+            gradient: widget.isMoro
+                ? AppTheme.jalapenovGradient
+                : AppTheme.lumadGradient,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [AppTheme.tribalShadow],
+          ),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Opacity(
+                  opacity: 0.15,
+                  child: CustomPaint(
+                    painter: widget.isMoro
+                        ? _FloralPatternPainter()
+                        : _DiamondPatternPainter(),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    if (_loading)
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Center(
+                          child: SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white.withValues(alpha: 0.7),
+                            ),
+                          ),
+                        ),
+                      )
+                    else if (_tribeData?.icon != null)
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.asset(
+                          _tribeData!.icon!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Center(
+                            child: Text(
+                              _tribeData!.emoji,
+                              style: const TextStyle(fontSize: 22),
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Center(
+                          child: Text(
+                            _tribeData?.emoji ?? '🌿',
+                            style: const TextStyle(fontSize: 22),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              widget.isMoro ? 'Moro' : 'Lumad',
+                              style: TextStyle(
+                                fontSize: 8,
+                                fontWeight: FontWeight.bold,
+                                color: widget.isMoro
+                                    ? AppTheme.gold
+                                    : AppTheme.lumadYellow,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            widget.tribeName,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AnimatedCard extends StatefulWidget {
+  final VoidCallback onTap;
+  final Widget child;
+  final bool isMoro;
+
+  const _AnimatedCard({
+    required this.onTap,
+    required this.child,
+    this.isMoro = true,
+  });
+
+  @override
+  State<_AnimatedCard> createState() => _AnimatedCardState();
+}
+
+class _AnimatedCardState extends State<_AnimatedCard>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+  bool _isPressed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 100),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    setState(() => _isPressed = true);
+    _controller.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    setState(() => _isPressed = false);
+    _controller.reverse();
+    widget.onTap();
+  }
+
+  void _onTapCancel() {
+    setState(() => _isPressed = false);
+    _controller.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: _onTapDown,
+      onTapUp: _onTapUp,
+      onTapCancel: _onTapCancel,
+      child: AnimatedBuilder(
+        animation: _scaleAnimation,
+        builder: (context, child) {
+          return Transform.scale(
+            scale: _scaleAnimation.value,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 100),
+              decoration: BoxDecoration(
+                boxShadow: [
+                  _isPressed
+                      ? AppTheme.tribalShadow.copyWith(
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        )
+                      : AppTheme.tribalShadow,
+                ],
+              ),
+              child: child,
+            ),
+          );
+        },
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+class _PopScaleTile extends StatelessWidget {
+  final VoidCallback onTap;
+  final Widget child;
+
+  const _PopScaleTile({required this.onTap, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 1.0, end: 1.0),
+        duration: const Duration(milliseconds: 150),
+        builder: (context, value, child) {
+          return Transform.scale(scale: value, child: child);
+        },
+        child: child,
+      ),
+    );
+  }
+}
+
 class _FloralPatternPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.22)
+      ..color = Colors.white.withValues(alpha: 0.22)
       ..strokeWidth = 1.2
       ..style = PaintingStyle.stroke;
 
@@ -1047,7 +1238,7 @@ class _DiamondPatternPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.25)
+      ..color = Colors.white.withValues(alpha: 0.25)
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
 
@@ -1070,148 +1261,201 @@ class _DiamondPatternPainter extends CustomPainter {
   bool shouldRepaint(CustomPainter oldDelegate) => false;
 }
 
-class _SearchResultTile extends StatelessWidget {
+class _SearchResultTile extends StatefulWidget {
   final Map<String, dynamic> item;
   final VoidCallback onTap;
 
   const _SearchResultTile({required this.item, required this.onTap});
 
   @override
-  Widget build(BuildContext context) {
-    final isCluster = item['resultType'] == 'cluster';
-    final tribeNames = (item['tribeNames'] as List<dynamic>?)?.cast<String>() ?? [];
-    final showQuantityBadge = (item['tribeCount'] as int? ?? 0) > 3;
+  State<_SearchResultTile> createState() => _SearchResultTileState();
+}
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: SizedBox(
-          height: 66,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              children: [
-                if (!isCluster) ...[
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: item['group'] == 'moro'
-                          ? AppTheme.jalapeno.withOpacity(0.2)
-                          : AppTheme.lumadBright.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      item['group'] == 'moro' ? 'Moro' : 'Lumad',
-                      style: TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.bold,
-                        color: item['group'] == 'moro' ? AppTheme.jalapeno : AppTheme.lumadBright,
+class _SearchResultTileState extends State<_SearchResultTile>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 80),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.97).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) => _controller.forward();
+  void _onTapUp(TapUpDetails details) {
+    _controller.reverse();
+    widget.onTap();
+  }
+  void _onTapCancel() => _controller.reverse();
+
+  @override
+  Widget build(BuildContext context) {
+    final isCluster = widget.item['resultType'] == 'cluster';
+    final tribeNames = (widget.item['tribeNames'] as List<dynamic>?)?.cast<String>() ?? [];
+    final showQuantityBadge = (widget.item['tribeCount'] as int? ?? 0) > 3;
+
+    return GestureDetector(
+      onTapDown: _onTapDown,
+      onTapUp: _onTapUp,
+      onTapCancel: _onTapCancel,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return Transform.scale(
+            scale: _scaleAnimation.value,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 80),
+              color: _controller.isAnimating
+                  ? (widget.item['group'] == 'moro'
+                      ? AppTheme.jalapeno.withValues(alpha: 0.07)
+                      : AppTheme.lumadBright.withValues(alpha: 0.07))
+                  : Colors.transparent,
+              child: child,
+            ),
+          );
+        },
+        child: Container(
+          color: AppTheme.cardBackground.withValues(alpha: 0.8),
+          child: SizedBox(
+            height: 66,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                children: [
+                  if (!isCluster) ...[
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: widget.item['group'] == 'moro'
+                            ? AppTheme.jalapeno.withValues(alpha: 0.2)
+                            : AppTheme.lumadBright.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        widget.item['group'] == 'moro' ? 'Moro' : 'Lumad',
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                          color: widget.item['group'] == 'moro' ? AppTheme.jalapeno : AppTheme.lumadBright,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item['name'],
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          item['cluster'],
-                          style: Theme.of(context).textTheme.bodySmall,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                ] else ...[
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: item['group'] == 'moro'
-                          ? AppTheme.jalapeno.withOpacity(0.2)
-                          : AppTheme.lumadBright.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      item['group'] == 'moro' ? 'Moro' : 'Lumad',
-                      style: TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.bold,
-                        color: item['group'] == 'moro' ? AppTheme.jalapeno : AppTheme.lumadBright,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.item['name'],
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            widget.item['cluster'],
+                            style: Theme.of(context).textTheme.bodySmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item['name'],
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                  ] else ...[
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: widget.item['group'] == 'moro'
+                            ? AppTheme.jalapeno.withValues(alpha: 0.2)
+                            : AppTheme.lumadBright.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        widget.item['group'] == 'moro' ? 'Moro' : 'Lumad',
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                          color: widget.item['group'] == 'moro' ? AppTheme.jalapeno : AppTheme.lumadBright,
                         ),
-                        const SizedBox(height: 2),
-                        Wrap(
-                          spacing: 4,
-                          runSpacing: 2,
-                          children: [
-                            ...tribeNames.take(2).map((name) => Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: AppTheme.gold.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                name,
-                                style: TextStyle(
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppTheme.gold,
-                                ),
-                              ),
-                            )),
-                            if (showQuantityBadge)
-                              Container(
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.item['name'],
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 2),
+                          Wrap(
+                            spacing: 4,
+                            runSpacing: 2,
+                            children: [
+                              ...tribeNames.take(2).map((name) => Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.muted.withOpacity(0.2),
+                                  color: AppTheme.gold.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
-                                  '+${(item['tribeCount'] as int) - 2}',
+                                  name,
                                   style: TextStyle(
                                     fontSize: 9,
                                     fontWeight: FontWeight.bold,
-                                    color: AppTheme.mutedForeground,
+                                    color: AppTheme.gold,
                                   ),
                                 ),
-                              ),
-                          ],
-                        ),
-                      ],
+                              )),
+                              if (showQuantityBadge)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.muted.withValues(alpha: 0.2),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    '+${(widget.item['tribeCount'] as int) - 2}',
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppTheme.mutedForeground,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
+                  const Icon(Icons.chevron_right, color: AppTheme.mutedForeground),
                 ],
-                const Icon(Icons.chevron_right, color: AppTheme.mutedForeground),
-              ],
+              ),
             ),
           ),
         ),

@@ -8,11 +8,11 @@ class WordPickActivity extends StatefulWidget {
   final Map<String, dynamic>? question;
 
   const WordPickActivity({
-    Key? key,
+    super.key,
     required this.onAnswer,
     required this.themeColor,
     this.question,
-  }) : super(key: key);
+  });
 
   @override
   State<WordPickActivity> createState() => WordPickActivityState();
@@ -32,19 +32,9 @@ class WordPickActivityState extends State<WordPickActivity> {
 
   void _initWords() {
     if (widget.question != null && widget.question!['words'] != null && widget.question!['correct'] != null) {
-      words = List<String>.from(widget.question!['words']);
-      final correctData = widget.question!['correct'];
-      if (correctData is List) {
-        // correct is a list of strings
-        final correctWords = correctData.cast<String>();
-        correctIndices = correctWords
-            .map((word) => words.indexOf(word))
-            .where((idx) => idx != -1)
-            .toList();
-      } else {
-        // fallback for legacy single-word correct
-        correctIndices = [words.indexOf(correctData as String)].where((idx) => idx != -1).toList();
-      }
+      words = List<String>.from(widget.question!['words']).where((w) => w.trim().isNotEmpty).toList();
+      final correctWords = List<String>.from(widget.question!['correct']).where((w) => w.trim().isNotEmpty).toList();
+      correctIndices = correctWords.map((word) => words.indexOf(word)).where((idx) => idx != -1).toList();
     } else {
       words = [
         'Bahay', 'Tubig', 'Kalayo', 'Kayo', // correct 4
@@ -82,7 +72,7 @@ class WordPickActivityState extends State<WordPickActivity> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppTheme.cardBackground,
         borderRadius: BorderRadius.circular(20),
@@ -98,13 +88,14 @@ class WordPickActivityState extends State<WordPickActivity> {
               color: AppTheme.mutedForeground,
             ),
           ),
+          const SizedBox(height: 20),
           Expanded(
             child: GridView.builder(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4,
-                childAspectRatio: 2.0,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 10,
+                crossAxisCount: 3,
+                childAspectRatio: 3.2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
               ),
               itemCount: words.length,
               itemBuilder: (context, i) {
@@ -112,50 +103,57 @@ class WordPickActivityState extends State<WordPickActivity> {
                 final isSelected = selected.contains(i);
                 final isWrong = confirmed && isCorrect && !isSelected;
                 final isExtra = confirmed && !isCorrect && isSelected;
+                final borderColor = confirmed
+                    ? (isCorrect && isSelected
+                        ? Colors.green
+                        : isWrong
+                            ? Colors.red
+                            : isExtra
+                                ? Colors.orange
+                                : AppTheme.border)
+                    : isSelected
+                        ? AppTheme.primary
+                        : AppTheme.border;
                 final backgroundColor = confirmed
                     ? (isCorrect && isSelected
-                        ? Colors.green.withOpacity(0.12)
+                        ? Colors.green.withValues(alpha: 0.12)
                         : isWrong
-                            ? Colors.red.withOpacity(0.12)
+                            ? Colors.red.withValues(alpha: 0.12)
                             : isExtra
-                                ? Colors.orange.withOpacity(0.12)
+                                ? Colors.orange.withValues(alpha: 0.12)
                                 : Colors.transparent)
                     : isSelected
-                        ? AppTheme.primary.withOpacity(0.08)
+                        ? AppTheme.primary.withValues(alpha: 0.08)
                         : Colors.transparent;
                 return OutlinedButton(
                   onPressed: () => toggleSelect(i),
                   style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: widget.themeColor, width: 2),
+                    side: BorderSide(color: widget.themeColor, width: 3),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(20),
                     ),
                     backgroundColor: backgroundColor,
                     padding: const EdgeInsets.symmetric(
-                      vertical: 20,
-                      horizontal: 4,
+                      vertical: 18,
+                      horizontal: 12,
                     ),
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    minimumSize: const Size.fromHeight(64),
                   ),
                   child: Text(
                     words[i],
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w600,
-                          fontSize: 11,
                           color: Theme.of(context).brightness == Brightness.dark
                               ? Colors.white
                               : Colors.black,
                         ),
                     textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 );
               },
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
@@ -163,8 +161,8 @@ class WordPickActivityState extends State<WordPickActivity> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: widget.themeColor,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               child: const Text('Confirm Selection'),
             ),

@@ -63,7 +63,7 @@ Future<void> _loadUserData() async {
       'tausug': 'Tausug',
       'sama': 'Sama',
       'badjao': 'Badjao',
-      'jamap-mapun': 'Jamap Mapun',
+      'jama-mapun': 'Jama Mapun',
       'yakan': 'Yakan',
       'kagan': 'Kagan',
       'sangil': 'Sangil',
@@ -219,7 +219,7 @@ void _showProfileDialog() {
                         });
                       },
                       backgroundColor: AppTheme.muted,
-                      selectedColor: AppTheme.primary.withOpacity(0.2),
+                      selectedColor: AppTheme.primary.withValues(alpha: 0.2),
                       side: BorderSide(
                         color: isSelected
                             ? AppTheme.primary
@@ -330,7 +330,7 @@ void _showProfileDialog() {
                               .textTheme
                               .labelSmall
                               ?.copyWith(
-                                color: Colors.white.withOpacity(0.8),
+                                color: Colors.white.withValues(alpha: 0.8),
                                 fontSize: 10,
                               ),
                         ),
@@ -354,7 +354,7 @@ void _showProfileDialog() {
                               .textTheme
                               .bodySmall
                               ?.copyWith(
-                                color: Colors.white.withOpacity(0.9),
+                                color: Colors.white.withValues(alpha: 0.9),
                                 fontSize: 11,
                               ),
                         ),
@@ -459,7 +459,7 @@ void _showProfileDialog() {
                     end: Alignment.bottomRight,
                     colors: [
                       AppTheme.cerulean,
-                      AppTheme.cerulean.withOpacity(0.8),
+                      AppTheme.cerulean.withValues(alpha: 0.8),
                     ],
                   ),
                 ),
@@ -587,7 +587,7 @@ void _showProfileDialog() {
           Text(
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: Colors.white.withOpacity(0.9),
+                  color: Colors.white.withValues(alpha: 0.9),
                   fontSize: 9,
                 ),
           ),
