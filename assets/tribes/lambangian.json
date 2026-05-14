@@ -1,43 +1,115 @@
 ﻿{
-    "name":  "Lambangian",
-    "classification":  "Lumad",
-    "cluster":  "Bilic Group",
-    "group":  "lumad",
-    "emoji":  "🪘",
-    "overview":  "Detailed profile for Lambangian is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Lambangian",
+  "classification": "Lumad",
+  "cluster": "Bilic Group",
+  "group": "lumad",
+  "emoji": "🪘",
+  "overview": "The Lambangian are closely related to the Teduray and share similar traditions in farming, weaving, oral literature, and rituals.",
+  "location": "Maguindanao del Sur, Sultan Kudarat",
+  "population": "Smaller indigenous population",
+  "language": {
+    "name": "Lambangian language",
+    "family": "Austronesian → Manobo-related languages",
+    "dialects": "Closely linked to Teduray speech",
+    "writingSystem": "Latin alphabet"
+  },
+  "greetings": {
+    "Hello": "Mapiya",
+    "Thank you": "Salamat",
+    "Goodbye": "Paalam"
+  },
+  "cuisine": [
+    {
+      "name": "Rice meals",
+      "description": "Traditional rice-based meals from upland farming.",
+      "type": "Meals",
+      "method": "Boiling, roasting",
+      "mealCategory": "Meals",
+      "shortOverview": "Traditional Lambangian food reflects upland agriculture and forest gathering."
+    },
+    {
+      "name": "Root crops",
+      "description": "Dishes prepared from locally cultivated root crops.",
+      "type": "Meals",
+      "method": "Boiling, steaming",
+      "mealCategory": "Meals",
+      "shortOverview": "Root crops are a staple of Lambangian cuisine."
+    },
+    {
+      "name": "Native vegetables",
+      "description": "Vegetables gathered from the surrounding forests and fields.",
+      "type": "Meals",
+      "method": "Roasting, steaming",
+      "mealCategory": "Meals",
+      "shortOverview": "Native vegetables supplement the Lambangian diet alongside rice and root crops."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Lambangian oral narratives",
+      "description": "Stories that preserve community history and spiritual beliefs.",
+      "type": "Folktales, myths, oral tradition",
+      "shortOverview": "Stories preserve community history and spiritual beliefs."
+    }
+  ],
+  "music": [
+    {
+      "name": "Bamboo instruments",
+      "description": "Various musical instruments crafted from bamboo.",
+      "function": "Rituals, celebrations, social events"
+    },
+    {
+      "name": "Agung",
+      "description": "A large gong used in communal events and rituals.",
+      "function": "Rituals, celebrations, social events"
+    },
+    {
+      "name": "Drums",
+      "description": "Traditional drums used to accompany dances and ceremonies.",
+      "function": "Rituals, celebrations, social events"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Traditional woven cloth",
+      "description": "Lambangian textiles are handmade using natural fibers and traditional patterns.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Woven skirts",
+      "description": "Traditional woven skirts commonly worn during rituals and festivals.",
+      "category": "attire"
+    },
+    {
+      "name": "Traditional shirts",
+      "description": "Traditional shirts worn during rituals and festivals.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Ritual dances",
+      "description": "Dances performed during harvest rituals and ceremonies.",
+      "function": "Harvest rituals, gatherings",
+      "music": "Agung and drums"
+    },
+    {
+      "name": "Celebration dances",
+      "description": "Dances performed during community celebrations.",
+      "function": "Harvest rituals, gatherings",
+      "music": "Agung and drums"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Traditional weaving and bamboo crafts",
+      "description": "Lambangian arts include woven baskets, bamboo tools, and woodcraft.",
+      "artForm": "Basket weaving, bamboo craft, wood carving",
+      "materials": "Bamboo, rattan, wood"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/lambangian.geojson"
 }

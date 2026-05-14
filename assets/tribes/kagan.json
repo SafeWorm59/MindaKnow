@@ -54,5 +54,6 @@
     {"name":"Lampad","description":"Traditional beaded necklace/neckpiece.","artForm":"Bead craft"},
     {"name":"Tikos (Leglets)","description":"Rattan-fiber leglets believed to strengthen and protect legs.","artForm":"Bead craft"}
   ],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/kagan.geojson"
 }

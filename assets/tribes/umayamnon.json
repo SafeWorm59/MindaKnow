@@ -1,43 +1,78 @@
 ﻿{
-    "name":  "Umayamnon",
-    "classification":  "Lumad",
-    "cluster":  "Manobo Family",
-    "group":  "lumad",
-    "emoji":  "🏞️",
-    "overview":  "Detailed profile for Umayamnon is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Umayamnon",
+  "classification": "Lumad",
+  "cluster": "Manobo Family",
+  "group": "lumad",
+  "emoji": "🌊",
+  "overview": "The Umayamnon are named after the Umayam River where they primarily reside. Their way of life is closely tied to the river and forest, relying on agriculture and maintaining deep spiritual connections to nature.",
+  "location": "Bukidnon (Umayam River area) — river basins, mountains, forestlands",
+  "population": "",
+  "language": {
+    "name": "Umayamnon",
+    "family": "Austronesian → Manobo languages",
+    "dialects": "River-based dialect differences",
+    "writingSystem": "Latin alphabet (limited written use)"
+  },
+  "greetings": {
+    "Mapiya nga adlaw": "Mapiya nga adlaw",
+    "Thank you": "Salamat"
+  },
+  "cuisine": [
+    {
+      "name": "Nilung-ag nga Kamoteng Kahoy (Boiled Cassava)",
+      "description": "Cassava boiled until soft; simple, filling, and often eaten as a snack or main food.",
+      "type": "Snack / Meal",
+      "method": "Boiling over fire",
+      "mealCategory": "Snack / Meal",
+      "shortOverview": "Nilung-ag highlights natural flavors with minimal seasoning, reflecting reliance on root crops."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Mga Sugilanon sa Kinaiyahan",
+      "description": "Their literature focuses on nature, spirits, and origin stories.",
+      "type": "Myths, legends",
+      "shortOverview": "Nature-and-origin stories showing close relationship with the environment."
+    }
+  ],
+  "music": [
+    {
+      "name": "Flutes, drums",
+      "description": "Used in rituals and daily activities.",
+      "function": "Rituals, daily activities"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Native woven fabrics",
+      "description": "Weaving uses local fibers and natural dyes for practical and ceremonial clothing.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Umayamnon Traditional Attire",
+      "description": "Bahag with woven accessories (male) and long woven skirt and blouse (female).",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "River-inspired folk dances",
+      "description": "Celebration and rituals with community gatherings.",
+      "function": "Celebration, rituals, community gatherings",
+      "music": "Flutes, drums, rhythmic chanting"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Nature-based tribal crafts",
+      "description": "Arts represent river life, farming traditions, and spiritual beliefs.",
+      "artForm": "Basket weaving, carving, beadwork",
+      "materials": "Bamboo, wood, beads, vines"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/umayamnon.geojson"
 }
+

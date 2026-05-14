@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dulangan Manobo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.0633, 6.6417]
+      }
+    }
+  ]
+}

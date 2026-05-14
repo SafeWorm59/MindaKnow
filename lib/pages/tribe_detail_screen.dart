@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'dart:convert';
 import 'package:flutter_map/flutter_map.dart' as flutter_map;
 import 'package:latlong2/latlong.dart';
+import 'package:flutter/material.dart';
 import '../app/widgets/app_shell.dart';
 import '../app/theme/app_theme.dart';
 import '../data/tribe_data.dart';
@@ -213,7 +215,7 @@ class _TribeDetailScreenState extends State<TribeDetailScreen>
                               child: Image.asset(
                                 td.icon!,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Center(
+                                errorBuilder: (_, _, _) => Center(
                                   child: Text(td.emoji, style: const TextStyle(fontSize: 28)),
                                 ),
                               ),
@@ -596,7 +598,7 @@ class _TribeDetailScreenState extends State<TribeDetailScreen>
     );
   }
 
-  Widget _buildMapSection(TribeData td) {
+Widget _buildMapSection(TribeData td) {
     final coords = getTribeCoordinates(widget.tribeId);
     final isMoro = td.classification == 'Moro';
     final markerColor = isMoro ? AppTheme.jalapeno : AppTheme.lumadBright;
@@ -654,46 +656,7 @@ class _TribeDetailScreenState extends State<TribeDetailScreen>
                       bottomLeft: Radius.circular(22),
                       bottomRight: Radius.circular(22),
                     ),
-                    child: flutter_map.FlutterMap(
-                      options: flutter_map.MapOptions(
-                        initialCenter: coords,
-                        initialZoom: 9.5,
-                      ),
-                      children: [
-                        flutter_map.TileLayer(
-                          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                          userAgentPackageName: 'com.example.mindaknow',
-                        ),
-                        flutter_map.MarkerLayer(
-                          markers: [
-                            flutter_map.Marker(
-                              point: coords,
-                              width: 48,
-                              height: 48,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: markerColor,
-                                  shape: BoxShape.circle,
-                                  border: Border.all(color: Colors.white, width: 2.5),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.3),
-                                      blurRadius: 6,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: const Icon(
-                                  Icons.location_on,
-                                  color: Colors.white,
-                                  size: 28,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                    child: _buildFlutterMap(coords, markerColor, td.geojson),
                   )
                 : Center(
                     child: Column(
@@ -717,6 +680,126 @@ class _TribeDetailScreenState extends State<TribeDetailScreen>
       ),
     );
   }
+
+   Widget _buildFlutterMap(LatLng coords, Color markerColor, String? geojson) {
+     return FutureBuilder<String?>(
+       future: _loadGeoJson(geojson),
+       builder: (context, snapshot) {
+         final geoJsonFeatureCollection = snapshot.data;
+         return flutter_map.FlutterMap(
+           options: flutter_map.MapOptions(
+             initialCenter: coords,
+             initialZoom: geoJsonFeatureCollection != null ? 8.0 : 9.5,
+           ),
+           children: [
+             flutter_map.TileLayer(
+               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+               userAgentPackageName: 'com.example.mindaknow',
+             ),
+             if (geoJsonFeatureCollection != null)
+               _buildPolygonLayer(geoJsonFeatureCollection, markerColor),
+             flutter_map.MarkerLayer(
+               markers: [
+                 flutter_map.Marker(
+                   point: coords,
+                   width: 48,
+                   height: 48,
+                   child: Container(
+                     decoration: BoxDecoration(
+                       color: markerColor,
+                       shape: BoxShape.circle,
+                       border: Border.all(color: Colors.white, width: 2.5),
+                       boxShadow: [
+                         BoxShadow(
+                           color: Colors.black.withValues(alpha: 0.3),
+                           blurRadius: 6,
+                           offset: const Offset(0, 2),
+                         ),
+                       ],
+                     ),
+                     child: const Icon(
+                       Icons.location_on,
+                       color: Colors.white,
+                       size: 28,
+                     ),
+                   ),
+                 ),
+               ],
+             ),
+           ],
+         );
+       },
+     );
+   }
+
+   Future<String?> _loadGeoJson(String? geojsonPath) async {
+     if (geojsonPath == null || geojsonPath.isEmpty) return null;
+     try {
+       return await rootBundle.loadString(geojsonPath);
+     } catch (_) {
+       return null;
+     }
+   }
+
+   flutter_map.PolygonLayer _buildPolygonLayer(String geoJsonString, Color markerColor) {
+     final parsed = json.decode(geoJsonString) as Map<String, dynamic>;
+     final features = parsed['features'] as List<dynamic>? ?? [];
+     final polygons = <flutter_map.Polygon>[];
+
+     for (final feature in features) {
+       final geometry = feature['geometry'] as Map<String, dynamic>?;
+       if (geometry == null) continue;
+
+       final coords = geometry['coordinates'] as List<dynamic>?;
+       if (coords == null) continue;
+
+       // Handle both Polygon and MultiPolygon
+       final geometryType = geometry['type'] as String? ?? '';
+       if (geometryType == 'Polygon') {
+         for (final ring in coords) {
+           final points = _parseRing(ring as List<dynamic>);
+           if (points.isNotEmpty) {
+             polygons.add(flutter_map.Polygon(
+               points: points,
+               borderColor: markerColor,
+               borderStrokeWidth: 2,
+               color: markerColor.withValues(alpha: 0.15),
+             ));
+           }
+         }
+       } else if (geometryType == 'MultiPolygon') {
+         for (final polygon in coords) {
+           for (final ring in polygon as List<dynamic>) {
+             final points = _parseRing(ring as List<dynamic>);
+             if (points.isNotEmpty) {
+               polygons.add(flutter_map.Polygon(
+                 points: points,
+                 borderColor: markerColor,
+                 borderStrokeWidth: 2,
+                 color: markerColor.withValues(alpha: 0.15),
+               ));
+             }
+           }
+         }
+       }
+     }
+
+     return flutter_map.PolygonLayer(polygons: polygons);
+   }
+
+   List<LatLng> _parseRing(List<dynamic> ring) {
+     final points = <LatLng>[];
+     for (final coord in ring) {
+       final c = coord as List<dynamic>;
+       if (c.length >= 2) {
+         points.add(LatLng(
+           (c[1] as num).toDouble(),
+           (c[0] as num).toDouble(),
+         ));
+       }
+     }
+     return points;
+   }
 
   Widget _buildSection({
     required IconData icon,

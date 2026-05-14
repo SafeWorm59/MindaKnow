@@ -32,6 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
+    UserDataService.initializeFirebase();
     _loadUserData();
   }
 

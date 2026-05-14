@@ -5,6 +5,7 @@ import '../app/theme/app_theme.dart';
 class MatchingActivity extends StatefulWidget {
   final Function(int) onAnswer;
   final bool answered;
+  final void Function(bool) setAnswered;
   final Color themeColor;
   final Map<String, dynamic>? question;
 
@@ -12,6 +13,7 @@ class MatchingActivity extends StatefulWidget {
     super.key,
     required this.onAnswer,
     required this.answered,
+    required this.setAnswered,
     required this.themeColor,
     this.question,
   });
@@ -33,10 +35,30 @@ class MatchingActivityState extends State<MatchingActivity> {
   late List<GlobalKey> rightDotKeys;
 
   @override
+  void didUpdateWidget(covariant MatchingActivity oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.question != widget.question) {
+      setState(() {
+        leftToRight.clear();
+        isPanning = false;
+        panStart = null;
+        panEnd = null;
+        panningLeft = null;
+      });
+
+      _initPairs();
+      rightOrder = List.generate(pairs.length, (i) => i)
+        ..shuffle(math.Random());
+    }
+  }
+
+  @override
   void initState() {
     super.initState();
     _initPairs();
-    rightOrder = List.generate(pairs.length, (i) => i)..shuffle(math.Random());
+    rightOrder = List.generate(pairs.length, (i) => i)
+      ..shuffle(math.Random());
     leftDotKeys = List.generate(pairs.length, (_) => GlobalKey());
     rightDotKeys = List.generate(pairs.length, (_) => GlobalKey());
   }
@@ -44,12 +66,26 @@ class MatchingActivityState extends State<MatchingActivity> {
   void _initPairs() {
     if (widget.question != null && widget.question!['pairs'] != null) {
       final questionPairs = widget.question!['pairs'] as List<dynamic>;
-      pairs = questionPairs.map((pair) {
-        final english = pair['english'] as String;
-        final local = (pair['maranao'] ?? pair['local'] ?? pair['native']) as String;
-        return [english, local];
-      }).toList();
+      if (questionPairs.isNotEmpty) {
+        pairs = questionPairs.map((pair) {
+          final english = pair['english'] as String?;
+          final local = (pair['maranao'] ?? pair['local'] ?? pair['native']) as String?;
+          if (english != null && local != null) {
+            return [english, local];
+          }
+          return null;
+        }).whereType<List<String>>().toList();
+      } else {
+        debugPrint('Warning: pairs array is empty, using fallback pairs');
+        pairs = [
+          ['House', 'Bahay'],
+          ['Water', 'Tubig'],
+          ['Fire', 'Kalayo'],
+          ['Tree', 'Kayo'],
+        ];
+      }
     } else {
+      debugPrint('Warning: no question or pairs found, using fallback pairs');
       pairs = [
         ['House', 'Bahay'],
         ['Water', 'Tubig'],
@@ -59,26 +95,33 @@ class MatchingActivityState extends State<MatchingActivity> {
     }
   }
 
-  bool get isComplete => leftToRight.length == pairs.length;
+  bool get isComplete => pairs.isNotEmpty && leftToRight.length == pairs.length;
 
-  void _checkComplete() {
+void _checkComplete() {
     if (isComplete && !widget.answered) {
+      widget.setAnswered(true);
       int correct = 0;
       for (int left = 0; left < pairs.length; left++) {
-        final right = leftToRight[left]!;
-        if (rightOrder[right] == left) correct++;
+        final right = leftToRight[left];
+        if (right != null && rightOrder[right] == left) correct++;
       }
       Future.delayed(const Duration(milliseconds: 800), () {
-        widget.onAnswer((correct / pairs.length * 10).round());
+        if (pairs.isNotEmpty) {
+          widget.onAnswer((correct / pairs.length * 10).round());
+        } else {
+          widget.onAnswer(0);
+        }
       });
     }
   }
 
   void _startPan(int index, Offset startPosition) {
+    // Always set panning state, even if position calculation fails
+    // The position will be calculated on the first pan update
     setState(() {
       isPanning = true;
       panningLeft = index;
-      panStart = _dotPosition(leftDotKeys[index]);
+      panStart = _dotPosition(leftDotKeys[index]) ?? startPosition;
       panEnd = startPosition;
     });
   }
@@ -212,48 +255,56 @@ class MatchingActivityState extends State<MatchingActivity> {
                               (i) => SizedBox(
                                 height: 68,
                                 child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(14),
-                                        decoration: BoxDecoration(
-                                          color: AppTheme.primary.withValues(alpha: 0.06),
-                                          borderRadius: BorderRadius.circular(16),
-                                          border: Border.all(color: AppTheme.border),
-                                        ),
-                                        alignment: Alignment.center,
-                                        child: Text(
-                                          pairs[i][0],
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium,
-                                          textAlign: TextAlign.center,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    GestureDetector(
-                                      onPanStart: (details) {
-                                        final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
-                                        if (stackBox != null) {
-                                          _startPan(i, stackBox.globalToLocal(details.globalPosition));
-                                        }
-                                      },
-                                      onPanUpdate: (details) {
-                                        final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
-                                        if (stackBox != null) {
-                                          _updatePan(stackBox.globalToLocal(details.globalPosition));
-                                        }
-                                      },
-                                      onPanEnd: (_) => _endPan(),
-                                      child: Container(
-                                        key: leftDotKeys[i],
-                                        width: 28,
-                                        height: 28,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
+children: [
+                                       Expanded(
+                                        child: Container(
+                                            padding: const EdgeInsets.all(14),
+                                          decoration: BoxDecoration(
+                                           color: AppTheme.primary.withValues(alpha: 0.06),
+                                           borderRadius: BorderRadius.circular(16),
+                                           border: Border.all(color: AppTheme.border),
+                                         ),
+                                         alignment: Alignment.center,
+                                         child: Text(
+                                           pairs[i][0],
+                                           style: Theme.of(context)
+                                               .textTheme
+                                               .titleMedium,
+                                           textAlign: TextAlign.center,
+                                           maxLines: 2,
+                                           overflow: TextOverflow.ellipsis,
+                                         ),
+                                       ),
+                                     ),
+                                     const SizedBox(width: 12),
+                                     GestureDetector(
+                                       behavior: HitTestBehavior.translucent,
+                                       onPanStart: (details) {
+                                         Offset localPos;
+                                         final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
+                                         if (stackBox != null) {
+                                           localPos = stackBox.globalToLocal(details.globalPosition);
+                                         } else {
+                                           // Fallback: use global position as-is
+                                           localPos = details.globalPosition;
+                                         }
+                                         _startPan(i, localPos);
+                                       },
+                                       onPanUpdate: (details) {
+                                         final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
+                                         if (stackBox != null) {
+                                           _updatePan(stackBox.globalToLocal(details.globalPosition));
+                                         } else {
+                                           _updatePan(details.globalPosition);
+                                         }
+                                       },
+                                       onPanEnd: (_) => _endPan(),
+                                       child: Container(
+                                         key: leftDotKeys[i],
+                                         width: 28,
+                                         height: 28,
+decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
                                           border: Border.all(
                                             color: leftToRight.containsKey(i)
                                                 ? Colors.green

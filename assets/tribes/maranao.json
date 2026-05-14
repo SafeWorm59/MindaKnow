@@ -82,5 +82,6 @@
     {"name":"Antangan","description":"Carved stand supporting kulintang gongs.","artForm":"Wood carving"},
     {"name":"Gadur","description":"Cast brass jar inlaid with silver for wedding gift presentation.","artForm":"Metalcraft"}
   ],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/maranao.geojson"
 }

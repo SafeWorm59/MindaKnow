@@ -1,43 +1,78 @@
 ﻿{
-    "name":  "Tigwahanon",
-    "classification":  "Lumad",
-    "cluster":  "Manobo Family",
-    "group":  "lumad",
-    "emoji":  "🍃",
-    "overview":  "Detailed profile for Tigwahanon is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Tigwahanon",
+  "classification": "Lumad",
+  "cluster": "Manobo Family",
+  "group": "lumad",
+  "emoji": "🍃",
+  "overview": "The Tigwahanon are a Manobo subgroup known for living in remote forested areas. They preserve traditional practices, including farming, weaving, and strong kinship systems guided by elders.",
+  "location": "Bukidnon (San Fernando area) — forest interiors and mountainous zones",
+  "population": "",
+  "language": {
+    "name": "Tigwahanon",
+    "family": "Austronesian → Manobo languages",
+    "dialects": "Localized forms in different barangays",
+    "writingSystem": "Latin alphabet (modern usage)"
+  },
+  "greetings": {
+    "Mapiya nga adlaw": "Mapiya nga adlaw",
+    "Yes / No": "Hoo / Dili"
+  },
+  "cuisine": [
+    {
+      "name": "Sinugbang Isda (Grilled Fish)",
+      "description": "Fresh fish grilled over open fire, sometimes wrapped in banana leaves; uses minimal seasoning like salt and native herbs.",
+      "type": "Meal",
+      "method": "Grilling over open fire, leaf wrapping",
+      "mealCategory": "Meal",
+      "shortOverview": "A simple dish reflecting close relationship with rivers and nature and sustainable cooking practices."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Sugilanon",
+      "description": "Folktales and oral traditions about animals, nature, and moral lessons shared through storytelling.",
+      "type": "Folktales, oral traditions",
+      "shortOverview": "Nature-and-moral lesson stories told within the community."
+    }
+  ],
+  "music": [
+    {
+      "name": "Agong, bamboo instruments",
+      "description": "Used in rituals and celebrations.",
+      "function": "Rituals, celebrations"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Handwoven abaca cloth",
+      "description": "Textiles made from abaca fibers decorated with native patterns connected to their environment.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Tigwahanon Tribal Wear",
+      "description": "Bahag and woven belt (male) and beaded blouse and woven skirt (female).",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Native community dances",
+      "description": "Rituals, social gatherings, and thanksgiving with bamboo instruments, drums, and agong.",
+      "function": "Rituals, social gatherings, thanksgiving",
+      "music": "Bamboo instruments, drums, agong"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Forest-inspired tribal art",
+      "description": "Practical crafts and symbolic designs linked to forest life.",
+      "artForm": "Wood carving, weaving, basketry",
+      "materials": "Wood, rattan, bamboo, abaca"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/tigwahanon.geojson"
 }
+

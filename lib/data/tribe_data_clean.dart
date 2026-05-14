@@ -20,6 +20,7 @@ class TribeData {
   final List<Map<String, dynamic>> dances;
   final List<Map<String, dynamic>> visualArts;
   final List<Map<String, dynamic>> quizQuestions;
+  final String? geojson;
 
   const TribeData({
     required this.name,
@@ -40,6 +41,7 @@ class TribeData {
     required this.dances,
     required this.visualArts,
     required this.quizQuestions,
+    this.geojson,
   });
 
   factory TribeData.fromJson(Map<String, dynamic> json) {
@@ -62,6 +64,7 @@ class TribeData {
       dances: List<Map<String, dynamic>>.from(json['dances'] as List),
       visualArts: List<Map<String, dynamic>>.from(json['visualArts'] as List),
       quizQuestions: List<Map<String, dynamic>>.from(json['quizQuestions'] as List),
+      geojson: json['geojson'] as String?,
     );
   }
 

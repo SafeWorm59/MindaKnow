@@ -4,17 +4,28 @@
     "cluster":  "Manobo Family",
     "group":  "lumad",
     "emoji":  "🪵",
-    "overview":  "Detailed profile for Banwaon (Agusan Manobo) is being prepared.",
-    "location":  "",
-    "population":  "",
+    "overview": "The Banwaon are an indigenous Lumad group in Agusan del Sur whose communities are strongly tied to inland forests and river systems. Sources place them particularly in San Luis and nearby areas, and describe their territory in relation to neighboring Higaonon, Talaandig, and Agusanon Manobo communities.",
+    "location": "Agusan del Sur (especially San Luis); NCIP also records a Higaonon–Banwaon ancestral domain in Esperanza, Agusan del Sur; Caraga Region, Mindanao, Philippines",
+    "population": "",
     "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
+                     "name":  "Banwaon",
+                     "family":  "Manobo languages (Lumad/Manobo family)",
+                     "dialects":  "Agusan del Sur (e.g., San Luis; Esperanza/Higaonon–Banwaon domain)",
                      "writingSystem":  ""
                  },
     "greetings":  {
-
+      "Hello → Magandang Araw": "Mahagsay ha aldaw",
+      "Good morning → Magandang umaga": "Mahagsay ha masolom",
+      "Good noon → Magandang tanghali": "Mahagsay ha maudtu",
+      "Good afternoon → Magandang hapon": "Mahagsay ha daloman",
+      "Good evening → Magandang gabi": "Mahagsay ha daloman",
+      "How are you? → Kumusta ka?": "",
+      "I'm fine → Ayos lang ako": "",
+      "Thank you → Salamat": "Mambung dà",
+      "Long time no see → Matagal na": "",
+      "What's your name? → Ano ang pangalan mo?": "",
+      "My name is ___ → Ang pangalan ko ay ___": "",
+      "Goodbye → Paalam": ""
                   },
     "cuisine":  [
 
@@ -37,7 +48,8 @@
     "visualArts":  [
 
                    ],
-    "quizQuestions":  [
+"quizQuestions": [
 
-                      ]
+                       ],
+  "geojson": "assets/tribes/geodata/banwaon.geojson"
 }

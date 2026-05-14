@@ -1,43 +1,78 @@
 ﻿{
-    "name":  "Western Bukidnon Manobo",
-    "classification":  "Lumad",
-    "cluster":  "Manobo Family",
-    "group":  "lumad",
-    "emoji":  "⛰️",
-    "overview":  "Detailed profile for Western Bukidnon Manobo is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Western Bukidnon Manobo",
+  "classification": "Lumad",
+  "cluster": "Manobo Family",
+  "group": "lumad",
+  "emoji": "🏔️",
+  "overview": "This group represents Manobo communities located in western Bukidnon. They share core Manobo traditions but have localized practices shaped by their environment and interaction with neighboring groups.",
+  "location": "Western Bukidnon — highlands, forest areas, agricultural lands",
+  "population": "",
+  "language": {
+    "name": "Western Bukidnon Manobo",
+    "family": "Austronesian → Manobo languages",
+    "dialects": "Western regional variants",
+    "writingSystem": "Latin alphabet"
+  },
+  "greetings": {
+    "Mapiya nga adlaw": "Mapiya nga adlaw",
+    "Yes": "Hoo"
+  },
+  "cuisine": [
+    {
+      "name": "Binaki (Sweet Corn Cake)",
+      "description": "Ground corn mixed with sugar and coconut milk, wrapped in corn husks or banana leaves and steamed.",
+      "type": "Snack / Dessert",
+      "method": "Steaming, leaf wrapping (banana leaves)",
+      "mealCategory": "Snack / Dessert",
+      "shortOverview": "Naturally sweet flavor with soft texture reflecting reliance on corn and traditional cooking methods."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Agyu Epic",
+      "description": "The Agyu Epic tells the story of a hero and his journey to a promised land. It highlights bravery, leadership, and unity.",
+      "type": "Epic",
+      "shortOverview": "Bravery and unity themes through a hero’s journey."
+    }
+  ],
+  "music": [
+    {
+      "name": "Kulintang, agong",
+      "description": "Music used in rituals and social gatherings.",
+      "function": "Rituals, social gatherings"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Binaki-inspired woven designs",
+      "description": "Weaving traditions combine colorful patterns and handmade craftsmanship passed down through generations.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Western Bukidnon Manobo Attire",
+      "description": "Bahag and woven vest (male), embroidered blouse and woven skirt (female).",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Warrior and harvest dances",
+      "description": "Celebration, rituals, and courtship.",
+      "function": "Celebration, rituals, courtship",
+      "music": "Kulintang, agong, native drums"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Traditional Manobo carvings",
+      "description": "Ancestral symbolism combined with practical craftsmanship.",
+      "artForm": "Carving, weaving, metalwork",
+      "materials": "Wood, brass, beads, bamboo"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/western-bukidnon.geojson"
 }
+

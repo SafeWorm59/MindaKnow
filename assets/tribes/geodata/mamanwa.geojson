@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mamanwa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [125.4950, 9.7890]
+      }
+    }
+  ]
+}

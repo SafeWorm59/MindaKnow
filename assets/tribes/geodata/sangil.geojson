@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sangil"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [125.2861, 6.2733]
+      }
+    }
+  ]
+}

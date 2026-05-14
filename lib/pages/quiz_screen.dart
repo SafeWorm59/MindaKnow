@@ -558,6 +558,7 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
                         key: ValueKey(step),
                         onAnswer: next,
                         answered: answered,
+                        setAnswered: (b) => setState(() => answered = b),
                         themeColor: _themeColor,
                         question: currentQuestion,
                       );
@@ -565,6 +566,7 @@ class _QuizScreenState extends State<QuizScreen> with TickerProviderStateMixin {
                       return WordPickActivity(
                         key: ValueKey(step),
                         onAnswer: next,
+                        setAnswered: (b) => setState(() => answered = b),
                         themeColor: _themeColor,
                         question: currentQuestion,
                       );

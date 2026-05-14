@@ -67,5 +67,6 @@
     {"name":"Tutup Hoss","description":"Decorated cone-shaped food cover for feasts.","artForm":"Basketry / Decorative Craft"},
     {"name":"Luma' Ornamentation","description":"Geometric carvings and woven panels in houses.","artForm":"Architectural Carving"}
   ],
-  "quizQuestions":[]
+  "quizQuestions":[],
+  "geojson": "assets/tribes/geodata/yakan.geojson"
 }

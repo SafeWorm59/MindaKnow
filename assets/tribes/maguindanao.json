@@ -77,5 +77,6 @@
     {"name":"Antangan","description":"Carved kulintang frame with okir motifs.","artForm":"Woodcraft / Furniture"},
     {"name":"Sinilatan","description":"Decorative ceremonial umbrella for weddings/processions.","artForm":"Textile Craft / Ceremonial Art"}
   ],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/maguindanao.geojson"
 }

@@ -18,7 +18,6 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Map<String, dynamic>> _searchResults = [];
   List<String> _tribesVisited = [];
   bool _onboardingShown = false;
-
   final TextEditingController _nameController = TextEditingController();
   String? _nameError;
   String? _ethnicityError;
@@ -467,45 +466,44 @@ class _HomeScreenState extends State<HomeScreen> {
       ],
     );
   }
+Widget _buildHeroSection() {
+  return Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 12),
 
-  Widget _buildHeroSection() {
-    return Center(
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: AppTheme.maroonGradient,
-              shape: BoxShape.circle,
-              boxShadow: [AppTheme.tribalShadow],
-            ),
-            child: Icon(
-              Icons.language_rounded,
-              size: 64,
-              color: Colors.white,
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: SizedBox(
+            width: 310,
+            height: 310,
+            child: Center(
+              child: Image.asset(
+                'assets/images/MindaKnow Logo.png',
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.high,
+              ),
             ),
           ),
-          const SizedBox(height: 12),
-          Text(
-            'MindaKnow',
-            style: Theme.of(context)
-                .textTheme
-                .headlineLarge
-                ?.copyWith(color: AppTheme.primary),
-          ),
-          const SizedBox(height: 12),
-          Text(
+        ),
+
+        const SizedBox(height: 10),
+
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
             'Journey through the rich tapestry of Mindanao\'s indigenous tribes — their language, art, music, and traditions.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   height: 1.5,
                 ),
           ),
-        ],
-      ),
-    );
-  }
-
+        ),
+      ],
+    ),
+  );
+}
   Widget _buildExploreByGroup() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -964,7 +962,7 @@ class _QuickAccessCardState extends State<_QuickAccessCard>
       onTapUp: _onTapUp,
       onTapCancel: _onTapCancel,
       child: AnimatedBuilder(
-        animation: _controller,
+        animation: _scaleAnimation,
         builder: (context, child) {
           return Transform.scale(
             scale: _scaleAnimation.value,
@@ -1027,7 +1025,7 @@ class _QuickAccessCardState extends State<_QuickAccessCard>
                         child: Image.asset(
                           _tribeData!.icon!,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Center(
+                          errorBuilder: (_, _, _) => Center(
                             child: Text(
                               _tribeData!.emoji,
                               style: const TextStyle(fontSize: 22),
@@ -1097,6 +1095,8 @@ class _QuickAccessCardState extends State<_QuickAccessCard>
     );
   }
 }
+
+
 
 class _AnimatedCard extends StatefulWidget {
   final VoidCallback onTap;

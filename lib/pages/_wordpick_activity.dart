@@ -4,12 +4,14 @@ import '../app/theme/app_theme.dart';
 
 class WordPickActivity extends StatefulWidget {
   final Function(int) onAnswer;
+  final void Function(bool) setAnswered;
   final Color themeColor;
   final Map<String, dynamic>? question;
 
   const WordPickActivity({
     super.key,
     required this.onAnswer,
+    required this.setAnswered,
     required this.themeColor,
     this.question,
   });
@@ -23,6 +25,20 @@ class WordPickActivityState extends State<WordPickActivity> {
   late List<String> words;
   late List<int> correctIndices;
   bool confirmed = false;
+
+  @override
+  void didUpdateWidget(covariant WordPickActivity oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.question != widget.question) {
+      setState(() {
+        selected.clear();
+        confirmed = false;
+      });
+
+      _initWords();
+    }
+  }
 
   @override
   void initState() {
@@ -60,6 +76,7 @@ class WordPickActivityState extends State<WordPickActivity> {
   void confirmSelection() {
     if (confirmed) return;
     confirmed = true;
+    widget.setAnswered(true);
     int correct = 0;
     for (int idx in correctIndices) {
       if (selected.contains(idx)) correct++;
@@ -125,14 +142,18 @@ class WordPickActivityState extends State<WordPickActivity> {
                     : isSelected
                         ? AppTheme.primary.withValues(alpha: 0.08)
                         : Colors.transparent;
-                return OutlinedButton(
+                return ElevatedButton(
                   onPressed: () => toggleSelect(i),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: widget.themeColor, width: 3),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: isSelected ? widget.themeColor : Colors.transparent,
+                    foregroundColor: isSelected ? Colors.white : widget.themeColor,
+                    side: BorderSide(
+                      color: widget.themeColor,
+                      width: isSelected ? 0 : 3,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    backgroundColor: backgroundColor,
                     padding: const EdgeInsets.symmetric(
                       vertical: 18,
                       horizontal: 12,
@@ -143,7 +164,7 @@ class WordPickActivityState extends State<WordPickActivity> {
                     words[i],
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: Theme.of(context).brightness == Brightness.dark
+                          color: isSelected ? Colors.white : Theme.of(context).brightness == Brightness.dark
                               ? Colors.white
                               : Colors.black,
                         ),

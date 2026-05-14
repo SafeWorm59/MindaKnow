@@ -34,5 +34,6 @@
   "attire": [],
   "dances": [],
   "visualArts": [],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/iranun.geojson"
 }

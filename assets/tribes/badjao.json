@@ -66,5 +66,6 @@
     {"name":"Ukkil","description":"Leaf-like carving motifs on boats, markers, and household items.","artForm":"Wood Carving"},
     {"name":"Sunduk","description":"Wooden grave markers carved with ukkil motifs.","artForm":"Funerary Art"}
   ],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/badjao.geojson"
 }

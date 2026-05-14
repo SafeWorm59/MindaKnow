@@ -4,17 +4,28 @@
     "cluster":  "Manobo Family",
     "group":  "lumad",
     "emoji":  "🔥",
-    "overview":  "Detailed profile for Ata Manobo is being prepared.",
-    "location":  "",
-    "population":  "",
+    "overview": "The Ata Manobo are an indigenous Lumad people of Mindanao whose communities are closely connected to upland forests, mountains, and ancestral lands in Davao del Norte. Available sources place them strongly in Talaingod and nearby interior areas, where identity, livelihood, and customary life remain tied to land and forest resources.",
+    "location": "Davao del Norte (Region XI, Davao Region), especially Talaingod; also communities in Santo Tomas (Sitio Talos) and rural villages in Talaingod",
+    "population": "",
     "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
+                     "name":  "Ata Manobo",
+                     "family":  "Manobo languages (Lumad/Manobo family)",
+                     "dialects":  "Talaingod and nearby upland communities",
                      "writingSystem":  ""
                  },
     "greetings":  {
-
+      "Hello → Kumusta / Magandang pagbati": "Maayu",
+      "Good morning → Magandang umaga": "Marudjow no masom",
+      "Good noon → Magandang tanghali": "",
+      "Good afternoon → Magandang hapon": "Marudjow no maudto",
+      "Good evening → Magandang gabi": "Marudjo no morukilom",
+      "How are you? → Kumusta ka?": "",
+      "I'm fine → Ayos lang ako": "",
+      "Thank you → Salamat": "",
+      "Long time no see → Matagal na": "",
+      "What's your name? → Ano ang pangalan mo?": "",
+      "My name is ___ → Ang pangalan ko ay ___": "",
+      "Goodbye → Paalam": "Oghipanow ad"
                   },
     "cuisine":  [
 
@@ -37,7 +48,8 @@
     "visualArts":  [
 
                    ],
-    "quizQuestions":  [
+"quizQuestions":  [
 
-                      ]
+                       ],
+  "geojson": "assets/tribes/geodata/ata-manobo.geojson"
 }

@@ -56,5 +56,6 @@
     {"name":"Pagaspas","description":"Hanging tassel art worn by Kolibugan and Subanen communities.","artForm":"Weaving"},
     {"name":"Suba","description":"River motif recurring in Subanen-inspired visual designs.","artForm":"Motif"}
   ],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/kalibugan.geojson"
 }

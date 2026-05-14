@@ -1,43 +1,80 @@
 ﻿{
-    "name":  "Higaonon",
-    "classification":  "Lumad",
-    "cluster":  "Manobo Family",
-    "group":  "lumad",
-    "emoji":  "🏔️",
-    "overview":  "Detailed profile for Higaonon is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Higaonon",
+  "classification": "Lumad",
+  "cluster": "Manobo Family",
+  "group": "lumad",
+  "emoji": "🏝️",
+  "overview": "The Manobo are a broad group of indigenous peoples in Mindanao composed of several subgroups such as the Ata, Matigsalug, and Talaandig. They are known for their deep connection to nature, spiritual beliefs, and traditional governance systems led by datus. Their culture includes rich oral traditions, weaving, and rituals tied to land and ancestry.",
+  "location": "Mindanao (Bukidnon; Agusan del Norte & Sur; Davao Region; Cotabato)",
+  "population": "One of the largest indigenous groups in Mindanao (hundreds of thousands across subgroups)",
+  "language": {
+    "name": "Higaonon (Higaunon / Higao-non)",
+    "family": "Austronesian → Philippine → Manobo languages",
+    "dialects": "Bukidnon Higaonon; Misamis Oriental Higaonon; Iligan/Lanao variant",
+    "writingSystem": "Traditionally oral; now uses Latin alphabet for education and translations"
+  },
+  "greetings": {
+    "Mapiya nga adlaw → Salamat": "Mapiya nga adlaw",
+    "Thank you": "Salamat",
+    "Yes / No": "Hoo / Dili",
+    "Peace": "Kal peace"
+  },
+  "cuisine": [
+    {
+      "name": "Sinuglaw",
+      "description": "A combination of grilled meat and fresh fish marinated in vinegar—showing inland and coastal influences in Mindanao.",
+      "type": "Main Dish",
+      "method": "Grilling (pork), raw curing (fish in vinegar)",
+      "mealCategory": "Lunch / Dinner",
+      "shortOverview": "Grilled meat blended with fresh fish cured in vinegar; often enhanced with ginger, onions, native chili, and sometimes coconut."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Hinilawod nga Sugidanon",
+      "description": "Oral stories of ancestors—creation stories, spirits, and ancestral heroes passed down orally.",
+      "type": "Oral traditions, myths, legends",
+      "shortOverview": "These stories teach respect for nature and spiritual beliefs."
+    }
+  ],
+  "music": [
+    {
+      "name": "Agong, Saluray",
+      "description": "Music used in rituals, healing, and celebrations.",
+      "function": "Rituals, healing, celebrations"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Inaul-inspired weaving, beadwork",
+      "description": "Handwoven fabrics and bead accessories used in rituals and daily life. Designs often symbolize nature, ancestry, and spiritual beliefs.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Traditional Higaonon Attire",
+      "description": "Beads, embroidery, and woven patterns reflecting tribal identity and respect for tradition.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Dugso",
+      "description": "Rituals, thanksgiving, and healing ceremonies.",
+      "function": "Rituals, thanksgiving, healing ceremonies",
+      "music": "Agong, drums, bamboo instruments"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Beadwork and wood carving",
+      "description": "Art reflecting spiritual beliefs, ancestral stories, and respect for nature.",
+      "artForm": "Carving, beadwork, weaving",
+      "materials": "Wood, beads, rattan, bamboo"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/higaonon.geojson"
 }
+

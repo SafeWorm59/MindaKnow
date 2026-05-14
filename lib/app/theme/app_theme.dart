@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 class AppTheme {
   // Color palette
@@ -10,15 +10,16 @@ class AppTheme {
   static const Color foreground = Color(0xFF261410);
 
   // Moro palette
-  static const Color jalapeno = Color(0xFF1F6B38); // Green
+  static const Color jalapeno = Color(0xFF018575); // Green
   static const Color jalapenoLight = Color(0xFFFAF5ED); // Light foreground
-  static const Color gold = Color(0xFFD4A654);
+  static const Color gold = Color(0xFFE7B52F);
   static const Color cerulean = Color(0xFF3B7FB5);
 
   // Lumad palette
-  static const Color lumadBright = Color(0xFFBA3A4C);
+  static const Color lumadBright = Color(0xFFEE0505);
   static const Color lumadBlack = Color(0xFF1A140D);
   static const Color lumadYellow = Color(0xFFF5D042);
+
 
   // Neutral
   static const Color border = Color(0xFFD4C4B0);
@@ -81,37 +82,42 @@ class AppTheme {
           fontWeight: FontWeight.w700,
           color: foreground,
         ),
-        bodyLarge: const TextStyle(
-          fontFamily: 'Roboto',
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: foreground,
-        ),
-        bodyMedium: const TextStyle(
-          fontFamily: 'Roboto',
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: foreground,
-        ),
-        bodySmall: const TextStyle(
-          fontFamily: 'Roboto',
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: mutedForeground,
-        ),
-        labelLarge: const TextStyle(
-          fontFamily: 'Roboto',
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: foreground,
-        ),
-        labelSmall: const TextStyle(
-          fontFamily: 'Roboto',
-          fontSize: 10,
-          fontWeight: FontWeight.w800,
-          color: mutedForeground,
-          letterSpacing: 0.5,
-        ),
+bodyLarge: TextStyle(
+           fontFamily: 'Roboto',
+           fontSize: 16,
+           fontWeight: FontWeight.w600,
+           color: foreground,
+           fontFeatures: const [FontFeature.tabularFigures()],
+         ),
+         bodyMedium: TextStyle(
+           fontFamily: 'Roboto',
+           fontSize: 14,
+           fontWeight: FontWeight.w500,
+           color: foreground,
+           fontFeatures: const [FontFeature.tabularFigures()],
+         ),
+         bodySmall: TextStyle(
+           fontFamily: 'Roboto',
+           fontSize: 12,
+           fontWeight: FontWeight.w500,
+           color: mutedForeground,
+           fontFeatures: const [FontFeature.tabularFigures()],
+         ),
+labelLarge: TextStyle(
+           fontFamily: 'Roboto',
+           fontSize: 12,
+           fontWeight: FontWeight.w700,
+           color: foreground,
+           fontFeatures: const [FontFeature.tabularFigures()],
+         ),
+         labelSmall: TextStyle(
+           fontFamily: 'Roboto',
+           fontSize: 10,
+           fontWeight: FontWeight.w800,
+           color: mutedForeground,
+           letterSpacing: 0.5,
+           fontFeatures: const [FontFeature.tabularFigures()],
+         ),
       ),
       // Input decoration theme
       inputDecorationTheme: InputDecorationTheme(
@@ -202,7 +208,7 @@ class AppTheme {
   static Gradient get lumadGradient => const LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFA63555), Color(0xFFD46B7F)],
+    colors: [Color(0xFF8B2E52), Color(0xFFB22222)],
   );
 
   static Gradient get goldGradient => const LinearGradient(

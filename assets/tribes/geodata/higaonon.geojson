@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Higaonon"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.8830, 8.6210]
+      }
+    }
+  ]
+}

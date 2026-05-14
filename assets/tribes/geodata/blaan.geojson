@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Blaan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.8470, 6.4974]
+      }
+    }
+  ]
+}

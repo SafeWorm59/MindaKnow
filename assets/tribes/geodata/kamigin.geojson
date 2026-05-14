@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kamigin"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.7100, 9.2500]
+      }
+    }
+  ]
+}

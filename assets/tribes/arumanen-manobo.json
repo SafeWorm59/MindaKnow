@@ -4,17 +4,28 @@
     "cluster":  "Manobo Family",
     "group":  "lumad",
     "emoji":  "🏕️",
-    "overview":  "Detailed profile for Arumanen Manobo is being prepared.",
-    "location":  "",
-    "population":  "",
+    "overview": "The Arumanen Manobo, also called Aromanen ne Manuvu or Erumanen ne Menuvu, are an indigenous Manobo group in Central Mindanao. Sources describe them as a collective identity made up of multiple subgroups or vansas, with their own indigenous political structure and strong connection to ancestral governance, customary practices, and community life.",
+    "location": "Cotabato / North Cotabato (Central Mindanao), with communities also in the southern part of Bukidnon",
+    "population": "At least 50,000 constituents (Tebtebba profile for Erumanen ne Menuvu Kamal)",
     "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
+                     "name":  "Arumanen Manobo",
+                     "family":  "Manobo languages (Lumad/Manobo family)",
+                     "dialects":  "Arumanen/Erumanen ne Manuvu identity with multiple subgroups (vansas)",
                      "writingSystem":  ""
                  },
     "greetings":  {
-
+      "Hello → Hello": "",
+      "Good morning → Magandang umaga": "",
+      "Good noon → Magandang tanghali": "",
+      "Good afternoon → Magandang hapon": "",
+      "Good evening → Magandang gabi": "",
+      "How are you? → Kumusta ka?": "",
+      "I'm fine → Ayos lang ako": "",
+      "Thank you → Salamat": "",
+      "Long time no see → Matagal na": "",
+      "What's your name? → Ano ang pangalan mo?": "",
+      "My name is ___ → Ang pangalan ko ay ___": "",
+      "Goodbye → Paalam": ""
                   },
     "cuisine":  [
 
@@ -37,7 +48,8 @@
     "visualArts":  [
 
                    ],
-    "quizQuestions":  [
+"quizQuestions":  [
 
-                      ]
+                       ],
+  "geojson": "assets/tribes/geodata/arumanen-manobo.geojson"
 }

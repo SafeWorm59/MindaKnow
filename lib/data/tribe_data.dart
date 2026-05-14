@@ -22,6 +22,7 @@ class TribeData {
   final List<Map<String, dynamic>> dances;
   final List<Map<String, dynamic>> visualArts;
   final List<Map<String, dynamic>> quizQuestions;
+  final String? geojson;
 
   const TribeData({
     required this.name,
@@ -43,6 +44,7 @@ class TribeData {
     required this.dances,
     required this.visualArts,
     required this.quizQuestions,
+    this.geojson,
   });
 
   factory TribeData.fromJson(Map<String, dynamic> json) {
@@ -65,9 +67,10 @@ class TribeData {
       attire: List<Map<String, dynamic>>.from(json['attire'] as List? ?? const []),
       dances: List<Map<String, dynamic>>.from(json['dances'] as List? ?? const []),
       visualArts: List<Map<String, dynamic>>.from(json['visualArts'] as List? ?? const []),
-      quizQuestions: List<Map<String, dynamic>>.from(json['quizQuestions'] as List? ?? const []),
-    );
-  }
+quizQuestions: List<Map<String, dynamic>>.from(json['quizQuestions'] as List? ?? const []),
+       geojson: json['geojson'] as String?,
+     );
+   }
 }
 
 const Map<String, String> _tribeIdAliases = {
@@ -149,9 +152,10 @@ TribeData _fallbackTribeData(String tribeId) {
     textiles: const [],
     attire: const [],
     dances: const [],
-    visualArts: const [],
-    quizQuestions: const [],
-  );
+visualArts: const [],
+     quizQuestions: const [],
+     geojson: null,
+   );
 }
 
 Future<TribeData> getTribeData(String tribeId) async {

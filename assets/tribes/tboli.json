@@ -1,43 +1,123 @@
 ﻿{
-    "name":  "T\u0027boli",
-    "classification":  "Lumad",
-    "cluster":  "Bilic Group",
-    "group":  "lumad",
-    "emoji":  "🎨",
-    "overview":  "Detailed profile for T\u0027boli is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "T'boli",
+  "classification": "Lumad",
+  "cluster": "Bilic Group",
+  "group": "lumad",
+  "emoji": "🎨",
+  "overview": "The T'boli are among the most culturally recognized indigenous peoples in Mindanao. They are famous for T'nalak weaving, brass casting, colorful beadwork, and musical traditions connected to spirituality and dreams.",
+  "location": "South Cotabato, Sarangani, Sultan Kudarat",
+  "population": "Estimated over 100,000",
+  "language": {
+    "name": "Tboli language",
+    "family": "Austronesian → South Mindanao languages",
+    "dialects": "Lake Sebu dialect; Highland variants",
+    "writingSystem": "Latin alphabet (modern use)"
+  },
+  "greetings": {
+    "Hello": "Kemusta",
+    "Good morning": "Melu bongu",
+    "Thank you": "Salamat",
+    "How are you?": "Henu ka?",
+    "I'm fine": "Melu e",
+    "Goodbye": "Bongu"
+  },
+  "cuisine": [
+    {
+      "name": "Kakanin rice cakes",
+      "description": "Traditional rice cakes prepared for celebrations and gatherings.",
+      "type": "Meals / Snacks",
+      "method": "Bamboo cooking, boiling",
+      "mealCategory": "Meals / Snacks",
+      "shortOverview": "T'boli cuisine commonly uses freshwater fish from Lake Sebu, root crops, native herbs, and upland rice."
+    },
+    {
+      "name": "Tilapia dishes",
+      "description": "Freshwater fish dishes from Lake Sebu, grilled or boiled.",
+      "type": "Meals",
+      "method": "Grilling, boiling",
+      "mealCategory": "Meals",
+      "shortOverview": "Tilapia from Lake Sebu is a staple protein for the T'boli people."
+    },
+    {
+      "name": "Bamboo-cooked rice",
+      "description": "Rice cooked inside bamboo tubes over an open flame.",
+      "type": "Meals",
+      "method": "Bamboo cooking",
+      "mealCategory": "Meals",
+      "shortOverview": "A traditional cooking method using bamboo tubes to steam rice."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Tudbulul Epic",
+      "description": "The Tudbulul epic narrates heroic adventures, spiritual beliefs, and ancestral traditions of the T'boli people.",
+      "type": "Epic poetry, oral tradition",
+      "shortOverview": "The Tudbulul epic narrates heroic adventures, spiritual beliefs, and ancestral traditions of the T'boli people."
+    }
+  ],
+  "music": [
+    {
+      "name": "Hegelung (two-string lute)",
+      "description": "A sacred two-string lute used in rituals and celebrations.",
+      "function": "Rituals, courtship, celebrations, healing ceremonies"
+    },
+    {
+      "name": "Kulintang",
+      "description": "A set of small gongs played in ensembles during ceremonies.",
+      "function": "Rituals, courtship, celebrations, healing ceremonies"
+    },
+    {
+      "name": "Sludoy flute",
+      "description": "A traditional bamboo flute used in musical and spiritual contexts.",
+      "function": "Rituals, courtship, celebrations, healing ceremonies"
+    },
+    {
+      "name": "Drums",
+      "description": "Traditional drums used to accompany dances and rituals.",
+      "function": "Rituals, courtship, celebrations, healing ceremonies"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "T'nalak",
+      "description": "T'nalak is a sacred handwoven abaca cloth created by T'boli women known as 'dream weavers.' Patterns are believed to come from dreams given by spirits.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Male: Kegal T'boli attire",
+      "description": "Traditional male clothing richly decorated with beads, embroidery, and brass ornaments.",
+      "category": "attire"
+    },
+    {
+      "name": "Female: Kedeng dress",
+      "description": "Traditional female dress adorned with beads, embroidery, and brass ornaments.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Madal Tahu",
+      "description": "A ceremonial dance performed during celebrations and rituals.",
+      "function": "Celebration, rituals, weddings",
+      "music": "Kulintang, drums, gongs"
+    },
+    {
+      "name": "Courtship dances",
+      "description": "Dances performed during courtship rituals.",
+      "function": "Courtship, celebrations",
+      "music": "Kulintang, drums, gongs"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Brass casting and beadwork",
+      "description": "The T'boli are famous for brass ornaments, bead jewelry, wood carving, and decorated musical instruments.",
+      "artForm": "Brass casting, beadwork, carving, basketry",
+      "materials": "Brass, beads, wood, abaca"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/tboli.geojson"
 }

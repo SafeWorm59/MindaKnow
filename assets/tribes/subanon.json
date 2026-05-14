@@ -1,43 +1,143 @@
 ﻿{
-    "name":  "Subanon",
-    "classification":  "Lumad",
-    "cluster":  "Subanen Family",
-    "group":  "lumad",
-    "emoji":  "🌾",
-    "overview":  "Detailed profile for Subanon is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Subanon",
+  "classification": "Lumad",
+  "cluster": "Subanen Family",
+  "group": "lumad",
+  "emoji": "🌾",
+  "overview": "The Subanon are known as the 'people of the river' and are among the earliest inhabitants of the Zamboanga Peninsula. They are recognized for their peaceful traditions, farming lifestyle, colorful attire, music, and rich oral literature.",
+  "location": "Zamboanga del Norte, Zamboanga del Sur, Zamboanga Sibugay, Parts of Misamis Occidental",
+  "population": "Estimated over 500,000",
+  "language": {
+    "name": "Subanon language",
+    "family": "Austronesian → Greater Central Philippine → Subanen languages",
+    "dialects": "Western Subanon; Central Subanen; Northern Subanen; Southern Subanen",
+    "writingSystem": "Latin alphabet"
+  },
+  "greetings": {
+    "Hello": "Mapiya",
+    "Good morning": "Mapiya buntag",
+    "Good noon": "Mapiya udto",
+    "Good afternoon": "Mapiya hapon",
+    "Good evening": "Mapiya gabi",
+    "How are you?": "Kumusta ka?",
+    "I'm fine": "Mapiya ako",
+    "Thank you": "Salamat",
+    "Long time no see": "Dugay ta wala magkita",
+    "What's your name?": "Ngaran nu ka?",
+    "My name is": "Ngaran ku si…",
+    "Goodbye": "Paalam"
+  },
+  "cuisine": [
+    {
+      "name": "Piyalam (rice dishes)",
+      "description": "Traditional rice dishes prepared for celebrations and gatherings.",
+      "type": "Meals / Traditional food",
+      "method": "Bamboo cooking, boiling",
+      "mealCategory": "Meals",
+      "shortOverview": "Subanon cuisine is based on rice farming, root crops, freshwater fish, and forest resources. Bamboo cooking is widely practiced during celebrations and gatherings."
+    },
+    {
+      "name": "Bamboo-cooked rice",
+      "description": "Rice cooked inside bamboo tubes, a hallmark of Subanon cooking.",
+      "type": "Meals / Traditional food",
+      "method": "Bamboo cooking",
+      "mealCategory": "Meals",
+      "shortOverview": "Bamboo cooking is a signature method used during celebrations and gatherings."
+    },
+    {
+      "name": "Native chicken soup",
+      "description": "A hearty soup made from free-roaming native chickens.",
+      "type": "Meals / Traditional food",
+      "method": "Boiling",
+      "mealCategory": "Meals",
+      "shortOverview": "Native chicken soup is a comforting staple in Subanon cuisine."
+    },
+    {
+      "name": "Root crop meals",
+      "description": "Dishes prepared from locally grown root crops.",
+      "type": "Meals / Traditional food",
+      "method": "Boiling, roasting",
+      "mealCategory": "Meals",
+      "shortOverview": "Root crops are a dietary staple alongside rice and freshwater fish."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Subanon epic chants",
+      "description": "Heroic epics, ancestral stories, and spiritual narratives passed orally by tribal elders and chanters.",
+      "type": "Oral traditions, epics, myths, legends, folktales",
+      "shortOverview": "Subanon literature includes heroic epics, ancestral stories, and spiritual narratives passed orally by tribal elders and chanters."
+    }
+  ],
+  "music": [
+    {
+      "name": "Gongs",
+      "description": "Traditional gongs used as primary instruments in ceremonies.",
+      "function": "Rituals, weddings, harvest celebrations, courtship"
+    },
+    {
+      "name": "Drums",
+      "description": "Drums accompanying gong ensembles during rituals.",
+      "function": "Rituals, weddings, harvest celebrations, courtship"
+    },
+    {
+      "name": "Bamboo flutes",
+      "description": "Flutes crafted from bamboo used in musical traditions.",
+      "function": "Rituals, weddings, harvest celebrations, courtship"
+    },
+    {
+      "name": "Kubing (jaw harp)",
+      "description": "A small bamboo jaw harp used in courtship and leisure.",
+      "function": "Courtship, leisure"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Traditional Subanon weaving",
+      "description": "Subanon weaving features handwoven fabrics decorated with geometric embroidery and bead designs using natural fibers.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Male: embroidered shirts and trousers",
+      "description": "Traditional male clothing decorated with embroidery, beads, and coins.",
+      "category": "attire"
+    },
+    {
+      "name": "Female: colorful skirts and bead-decorated blouses",
+      "description": "Traditional female clothing adorned with beads, coins, and embroidery worn during rituals and festivals.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Sohten dance",
+      "description": "A traditional dance performed during healing rituals and celebrations.",
+      "function": "Healing rituals, celebrations, harvest ceremonies, social gatherings",
+      "music": "Gongs, drums, bamboo instruments"
+    },
+    {
+      "name": "Ritual dances",
+      "description": "Dances performed during spiritual and healing ceremonies.",
+      "function": "Healing rituals, celebrations, harvest ceremonies, social gatherings",
+      "music": "Gongs, drums, bamboo instruments"
+    },
+    {
+      "name": "Courtship dances",
+      "description": "Dances performed during courtship rituals.",
+      "function": "Healing rituals, celebrations, harvest ceremonies, social gatherings",
+      "music": "Gongs, drums, bamboo instruments"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Subanon beadwork and basketry",
+      "description": "The Subanon are skilled in basket weaving, bead crafts, wood carving, and bamboo handicrafts used for both decoration and daily living.",
+      "artForm": "Basket weaving, wood carving, beadwork, bamboo craft",
+      "materials": "Bamboo, rattan, wood, beads, natural fibers"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/subanon.geojson"
 }

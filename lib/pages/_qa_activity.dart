@@ -26,6 +26,24 @@ class QAActivityState extends State<QAActivity> {
   int? picked;
   int correctIdx = 0;
 
+   @override
+   void didUpdateWidget(covariant QAActivity oldWidget) {
+     super.didUpdateWidget(oldWidget);
+
+     if (oldWidget.question != widget.question) {
+       setState(() {
+         picked = null;
+         correctIdx = 0;
+       });
+
+       if (widget.question != null && widget.question!['options'] != null) {
+         final options = widget.question!['options'] as List<dynamic>;
+         final correct = widget.question!['correct'];
+         correctIdx = options.indexOf(correct);
+       }
+     }
+   }
+
   @override
   void initState() {
     super.initState();
@@ -163,3 +181,4 @@ class QAActivityState extends State<QAActivity> {
     );
   }
 }
+

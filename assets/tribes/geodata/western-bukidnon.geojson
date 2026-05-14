@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Western Bukidnon"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.6000, 8.2333]
+      }
+    }
+  ]
+}

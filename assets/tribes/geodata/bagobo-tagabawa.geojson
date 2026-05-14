@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bagobo-Tagabawa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [125.4500, 7.0000]
+      }
+    }
+  ]
+}

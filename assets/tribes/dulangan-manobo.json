@@ -4,17 +4,28 @@
     "cluster":  "Manobo Family",
     "group":  "lumad",
     "emoji":  "🌾",
-    "overview":  "Detailed profile for Dulangan Manobo is being prepared.",
-    "location":  "",
-    "population":  "",
+    "overview": "The Dulangan Manobo are one of the Manobo groups of Mindanao and are associated mainly with the inland highland communities of Sultan Kudarat. Official heritage material distinguishes them from the Karagatan Manobo, describing the Dulangan Manobo as the subgroup living in the mountains or high places rather than near the sea.",
+    "location": "Sultan Kudarat (Region XII / SOCCSKSARGEN), particularly Senator Ninoy Aquino, Palimbang, and Kalamansig; territory also reaches parts of Maguindanao, South Cotabato, and Sarangani; some communities extend toward nearby Bangsamoro areas",
+    "population": "",
     "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
+                     "name":  "Dulangan Manobo",
+                     "family":  "Manobo languages (Lumad/Manobo family)",
+                     "dialects":  "Upland/hinterland communities of Sultan Kudarat",
                      "writingSystem":  ""
                  },
     "greetings":  {
-
+      "Hello → Kumusta / Magandang pagbati": "",
+      "Good morning → Magandang umaga": "Mefion lapus",
+      "Good noon → Magandang tanghali": "",
+      "Good afternoon → Magandang hapon": "Mefion mafun",
+      "Good evening → Magandang gabi": "Mefion sigef",
+      "How are you? → Kumusta ka?": "",
+      "I'm fine → Ayos lang ako": "",
+      "Thank you → Salamat": "",
+      "Long time no see → Matagal na": "",
+      "What's your name? → Ano ang pangalan mo?": "",
+      "My name is ___ → Ang pangalan ko ay ___": "",
+      "Goodbye → Paalam": "Ebal"
                   },
     "cuisine":  [
 
@@ -37,7 +48,8 @@
     "visualArts":  [
 
                    ],
-    "quizQuestions":  [
+"quizQuestions":  [
 
-                      ]
+                       ],
+  "geojson": "assets/tribes/geodata/dulangan-manobo.geojson"
 }

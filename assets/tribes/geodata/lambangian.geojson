@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lambangian"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.1700, 7.0200]
+      }
+    }
+  ]
+}

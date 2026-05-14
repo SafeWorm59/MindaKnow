@@ -1,43 +1,79 @@
 ﻿{
-    "name":  "Matigsalug",
-    "classification":  "Lumad",
-    "cluster":  "Manobo Family",
-    "group":  "lumad",
-    "emoji":  "🌿",
-    "overview":  "Detailed profile for Matigsalug is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Matigsalug",
+  "classification": "Lumad",
+  "cluster": "Manobo Family",
+  "group": "lumad",
+  "emoji": "🧭",
+  "overview": "The Matigsalug derive their name from “people along the Salug River.” They depend on farming, fishing, and forest resources, and maintain strong traditions and rituals connected to rivers and land.",
+  "location": "Bukidnon & Davao Region — Salug River river valleys; forested uplands",
+  "population": "",
+  "language": {
+    "name": "Matigsalug",
+    "family": "Austronesian → Manobo languages",
+    "dialects": "Minor local variations along river communities",
+    "writingSystem": "Latin-based (used in education and translation)"
+  },
+  "greetings": {
+    "Mapiya nga adlaw": "Mapiya nga adlaw",
+    "How are you?": "Kumusta ka?",
+    "Thank you": "Salamat"
+  },
+  "cuisine": [
+    {
+      "name": "Tinunu (Bamboo-cooked rice or meat)",
+      "description": "Traditional Matigsalug dish where rice or meat is cooked inside bamboo tubes over an open fire with minimal seasoning.",
+      "type": "Meal",
+      "method": "Bamboo cooking, roasting over fire",
+      "mealCategory": "Meal",
+      "shortOverview": "Tinunu reflects ancestral practices and a strong connection to nature and sustainable living."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Panud (oral stories)",
+      "description": "Oral tales and myths that explain natural events, spirits, and daily life; used to teach lessons and traditions.",
+      "type": "Folktales, myths",
+      "shortOverview": "Stories used to teach lessons about nature, spirits, and daily life."
+    }
+  ],
+  "music": [
+    {
+      "name": "Kudlung (2-string lute), bamboo flute",
+      "description": "Music for courtship and storytelling.",
+      "function": "Courtship, storytelling"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Matigsalug woven cloth",
+      "description": "Woven fabrics with simple yet meaningful patterns inspired by rivers, forests, and daily life.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Matigsalug Native Clothing",
+      "description": "Bahag and headband (male) and woven wrap-around skirt and blouse (female). Lightweight, colorful, and suited for upland living.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Inamulan Dance",
+      "description": "Rituals, storytelling, and celebrations accompanied by kudlung, bamboo flutes, and agong.",
+      "function": "Rituals, storytelling, celebrations",
+      "music": "Kudlung, bamboo flutes, agong"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Bamboo and river-inspired crafts",
+      "description": "Arts highlight connection to rivers, forests, and ancestral traditions.",
+      "artForm": "Carving, weaving, bamboo crafts",
+      "materials": "Bamboo, wood, beads, natural fibers"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/matigsalug.geojson"
 }
+

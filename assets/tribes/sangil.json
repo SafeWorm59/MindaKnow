@@ -47,5 +47,6 @@
     {"name":"Pandaca","description":"Screwpine mat weaving with geometric patterns.","artForm":"Weaving"},
     {"name":"Buli","description":"Beadwork decorating Laku Tepu edges and headgear.","artForm":"Bead Craft"}
   ],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/sangil.geojson"
 }

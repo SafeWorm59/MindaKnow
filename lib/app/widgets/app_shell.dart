@@ -21,8 +21,8 @@ final _lumadTribes = [
 class AppShell extends StatelessWidget {
   final Widget child;
   final String? title;
-  final String variant; // 'maroon', 'jalapeno', 'lumad'
-  final String pattern; // 'floral', 'diamonds', 'none'
+  final String variant;
+  final String pattern;
   final bool showBack;
   final bool showBottomNav;
   final bool showTopBar;
@@ -85,20 +85,26 @@ class AppDrawer extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
-                    Icons.language_rounded,
-                    size: 48,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'MindaKnow',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Image.asset(
+                      'assets/images/App Icon.png',
+                      width: 56,
+                      height: 56,
+                      fit: BoxFit.contain,
                     ),
                   ),
+                  const SizedBox(height: 10),
+
+                  Image.asset(
+                    'assets/images/MindaKnow Vector.png',
+                    width: 140,
+                    height: 40,
+                    fit: BoxFit.contain,
+                  ),
+
+                  const SizedBox(height: 6),
+
                   Text(
                     'Discover Mindanao Tribes',
                     style: TextStyle(
@@ -109,38 +115,170 @@ class AppDrawer extends StatelessWidget {
                 ],
               ),
             ),
-            // Menu items
+
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 children: [
-                  // Moro tribes dropdown
                   _DrawerDropdown(
                     title: 'Moro Tribes',
                     icon: Icons.arrow_drop_down_rounded,
                     tribes: _moroTribes,
                   ),
-                  // Lumad tribes dropdown
                   _DrawerDropdown(
                     title: 'Lumad Tribes',
                     icon: Icons.arrow_drop_down_rounded,
                     tribes: _lumadTribes,
                   ),
                   const Divider(color: Colors.white24),
-                  // Menu items
-                  _DrawerItem(
-                    icon: Icons.info_outline_rounded,
-                    title: 'Dev Info',
-                  ),
-                  _DrawerItem(
-                    icon: Icons.star_outline_rounded,
-                    title: 'Rate App',
-                  ),
-                  _DrawerItem(
-                    icon: Icons.settings_outlined,
-                    title: 'Settings',
-                  ),
+                  _DrawerItem(icon: Icons.info_outline_rounded, title: 'Dev Info'),
+                  _DrawerItem(icon: Icons.star_outline_rounded, title: 'Rate App'),
+                  _DrawerItem(icon: Icons.settings_outlined, title: 'Settings'),
                 ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class TopBar extends StatelessWidget implements PreferredSizeWidget {
+  final String? title;
+  final String variant;
+  final String pattern;
+  final bool showBack;
+  final VoidCallback? onBackPressed;
+
+  const TopBar({
+    super.key,
+    this.title,
+    this.variant = 'maroon',
+    this.pattern = 'none',
+    this.showBack = false,
+    this.onBackPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: variant == 'jalapeno'
+            ? AppTheme.jalapenovGradient
+            : variant == 'lumad'
+                ? AppTheme.lumadGradient
+                : AppTheme.maroonGradient,
+        boxShadow: [AppTheme.tribalShadow],
+      ),
+      child: SafeArea(
+        child: SizedBox(
+          height: 72, // 🔥 increased from kToolbarHeight+16
+          child: Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.menu_rounded),
+                onPressed: () => Scaffold.of(context).openDrawer(),
+                color: Colors.white,
+              ),
+
+              if (showBack)
+                IconButton(
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  onPressed: () {
+                    final router = GoRouter.of(context);
+                    if (router.canPop()) {
+                      router.pop();
+                    } else if (Navigator.of(context).canPop()) {
+                      Navigator.of(context).pop();
+                    } else if (onBackPressed != null) {
+                      onBackPressed!.call();
+                    }
+                  },
+                  color: Colors.white,
+                )
+              else if (!showBack && title != null)
+                Expanded(
+                  child: Center(
+                    child: Image.asset(
+                      'assets/images/MindaKnow Logotype Inverted.png',
+                      height: 56, // 🔥 increased from 40
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+
+              const SizedBox(width: 48),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Size get preferredSize => const Size.fromHeight(72);
+}
+
+class BottomNav extends StatelessWidget {
+  const BottomNav({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppTheme.cardBackground.withValues(alpha: 0.95),
+        border: const Border(top: BorderSide(color: AppTheme.border)),
+      ),
+      child: SafeArea(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _NavItem(icon: Icons.home_rounded, label: 'Home', route: '/home'),
+            _NavItem(icon: Icons.menu_book_rounded, label: 'Quizzes', route: '/quizzes'),
+            _NavItem(icon: Icons.person_rounded, label: 'Profile', route: '/profile'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String route;
+
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.route,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isActive = GoRouterState.of(context).uri.path == route;
+
+    return InkWell(
+      onTap: () {
+        if (!isActive) context.go(route);
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              color: isActive ? AppTheme.primary : AppTheme.mutedForeground,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
+                color: isActive ? AppTheme.primary : AppTheme.mutedForeground,
               ),
             ),
           ],
@@ -172,85 +310,24 @@ class _DrawerDropdownState extends State<_DrawerDropdown> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        InkWell(
+        ListTile(
+          leading: Icon(Icons.arrow_drop_down, color: Colors.white),
+          title: Text(widget.title, style: const TextStyle(color: Colors.white)),
+          trailing: Text('${widget.tribes.length}', style: const TextStyle(color: Colors.white70)),
           onTap: () => setState(() => _isExpanded = !_isExpanded),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              children: [
-                Icon(
-                  _isExpanded
-                      ? Icons.arrow_drop_down_rounded
-                      : Icons.arrow_right_rounded,
-                  color: Colors.white,
-                  size: 24,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    widget.title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    '${widget.tribes.length}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
         ),
         if (_isExpanded)
-          Padding(
-            padding: const EdgeInsets.only(left: 16),
-            child: Column(
-              children: widget.tribes
-                  .map((tribe) => InkWell(
-                        onTap: () {
-                          final tribeId = tribe.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '-');
-                          Navigator.pop(context);
-                          context.push('/tribe/$tribeId');
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
-                          child: Row(
-                            children: [
-                              const SizedBox(width: 32),
-                              const Icon(
-                                Icons.circle,
-                                size: 6,
-                                color: Colors.white70,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  tribe,
-                                  style: const TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ))
-                  .toList(),
+          ...widget.tribes.map(
+            (tribe) => ListTile(
+              dense: true,
+              leading: const Icon(Icons.circle, size: 6, color: Colors.white70),
+              title: Text(tribe, style: const TextStyle(color: Colors.white70)),
+              onTap: () {
+                final tribeId =
+                    tribe.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '-');
+                Navigator.pop(context);
+                context.push('/tribe/$tribeId');
+              },
             ),
           ),
       ],
@@ -269,230 +346,10 @@ class _DrawerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        Navigator.pop(context);
-        // TODO: Add navigation for each item
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Row(
-          children: [
-            Icon(icon, color: Colors.white, size: 24),
-            const SizedBox(width: 16),
-            Text(
-              title,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return ListTile(
+      leading: Icon(icon, color: Colors.white),
+      title: Text(title, style: const TextStyle(color: Colors.white)),
+      onTap: () => Navigator.pop(context),
     );
-  }
-}
-
-class TopBar extends StatelessWidget implements PreferredSizeWidget {
-  final String? title;
-  final String variant;
-  final String pattern;
-  final bool showBack;
-  final VoidCallback? onBackPressed;
-
-  const TopBar({
-    super.key,
-    this.title,
-    this.variant = 'maroon',
-    this.pattern = 'none',
-    this.showBack = false,
-    this.onBackPressed,
-  });
-
-  Color _getBackgroundColor() {
-    switch (variant) {
-      case 'jalapeno':
-        return AppTheme.jalapeno;
-      case 'lumad':
-        return AppTheme.lumadBright;
-      default:
-        return AppTheme.primary;
-    }
-  }
-
-@override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: variant == 'jalapeno'
-            ? AppTheme.jalapenovGradient
-            : variant == 'lumad'
-                ? AppTheme.lumadGradient
-                : AppTheme.maroonGradient,
-        boxShadow: [AppTheme.tribalShadow],
-      ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-          child: Row(
-            children: [
-              // Menu button (left side)
-              IconButton(
-                icon: const Icon(Icons.menu_rounded),
-                onPressed: () => Scaffold.of(context).openDrawer(),
-                color: Colors.white,
-                tooltip: 'Menu',
-              ),
-              if (showBack)
-                IconButton(
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  onPressed: () {
-                    final router = GoRouter.of(context);
-                    if (router.canPop()) {
-                      router.pop();
-                    } else if (Navigator.of(context).canPop()) {
-                      Navigator.of(context).pop();
-                    } else if (onBackPressed != null) {
-                      onBackPressed!.call();
-                    }
-                  },
-                  color: Colors.white,
-                  tooltip: 'Back',
-                )
-              else if (!showBack && title != null)
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Icon(
-                    Icons.language_rounded,
-                    size: 28,
-                    color: Colors.white,
-                  ),
-                ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 4),
-                  child: Text(
-                    title ?? 'MindaKnow',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 16);
-}
-
-class BottomNav extends StatelessWidget {
-  const BottomNav({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.cardBackground.withValues(alpha: 0.95),
-        border: const Border(
-          top: BorderSide(color: AppTheme.border, width: 0.5),
-        ),
-        boxShadow: [AppTheme.tribalShadow],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _NavItem(
-                icon: Icons.home_rounded,
-                label: 'Home',
-                route: '/home',
-              ),
-              _NavItem(
-                icon: Icons.menu_book_rounded,
-                label: 'Quizzes',
-                route: '/quizzes',
-              ),
-              _NavItem(
-                icon: Icons.person_rounded,
-                label: 'Profile',
-                route: '/profile',
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NavItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String route;
-
-  const _NavItem({
-    required this.icon,
-    required this.label,
-    required this.route,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isActive = _isCurrentRoute(context, route);
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-onTap: () {
-          if (!isActive) {
-            context.go(route);
-          }
-        },
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                color: isActive ? AppTheme.primary : AppTheme.mutedForeground,
-                size: 24,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                style: TextStyle(
-                  color: isActive ? AppTheme.primary : AppTheme.mutedForeground,
-                  fontSize: 10,
-                  fontWeight: isActive ? FontWeight.w800 : FontWeight.w600,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  bool _isCurrentRoute(BuildContext context, String route) {
-    final location = GoRouterState.of(context).uri.path;
-    return location == route;
   }
 }

@@ -1,43 +1,143 @@
 ﻿{
-    "name":  "Tagakaulo",
-    "classification":  "Lumad",
-    "cluster":  "Kalagan Cluster",
-    "group":  "lumad",
-    "emoji":  "🛶",
-    "overview":  "Detailed profile for Tagakaulo is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Tagakaulo",
+  "classification": "Lumad",
+  "cluster": "Kalagan Cluster",
+  "group": "lumad",
+  "emoji": "🛶",
+  "overview": "The Tagakaulo are one of the indigenous peoples of southern Mindanao known for their mixed coastal and upland culture. Their traditions include farming, fishing, weaving, oral literature, and ritual music connected to ancestral beliefs.",
+  "location": "Davao del Sur, Davao Occidental, Sarangani, Parts of South Cotabato",
+  "population": "Estimated tens of thousands",
+  "language": {
+    "name": "Tagakaulo language",
+    "family": "Austronesian → Greater Central Philippine → Manobo-related languages",
+    "dialects": "Coastal dialects; Upland dialects",
+    "writingSystem": "Latin alphabet"
+  },
+  "greetings": {
+    "Hello": "Mapiya",
+    "Good morning": "Mapiya buntag",
+    "Good noon": "Mapiya udto",
+    "Good afternoon": "Mapiya hapon",
+    "Good evening": "Mapiya gabi",
+    "How are you?": "Kumusta ka?",
+    "I'm fine": "Mapiya a",
+    "Thank you": "Salamat",
+    "Long time no see": "Dugay ta wala magkita",
+    "What's your name?": "Ngadan nu ka?",
+    "My name is": "Ngadan ku si…",
+    "Goodbye": "Paalam"
+  },
+  "cuisine": [
+    {
+      "name": "Grilled fish",
+      "description": "Fresh fish grilled over open flame, reflecting coastal food traditions.",
+      "type": "Meals / Traditional cuisine",
+      "method": "Grilling",
+      "mealCategory": "Meals",
+      "shortOverview": "Tagakaulo cuisine combines upland farming foods and coastal seafood traditions. Coconut, root crops, rice, herbs, and fish are common ingredients."
+    },
+    {
+      "name": "Bamboo rice",
+      "description": "Rice cooked inside bamboo tubes over fire.",
+      "type": "Meals / Traditional cuisine",
+      "method": "Bamboo cooking",
+      "mealCategory": "Meals",
+      "shortOverview": "Bamboo rice is a traditional cooking method practiced during gatherings."
+    },
+    {
+      "name": "Root crop dishes",
+      "description": "Traditional dishes prepared from locally grown root crops.",
+      "type": "Meals / Traditional cuisine",
+      "method": "Boiling, roasting",
+      "mealCategory": "Meals",
+      "shortOverview": "Root crops are a dietary staple in Tagakaulo cuisine."
+    },
+    {
+      "name": "Native chicken soup",
+      "description": "A traditional soup made from free-roaming native chickens.",
+      "type": "Meals / Traditional cuisine",
+      "method": "Boiling",
+      "mealCategory": "Meals",
+      "shortOverview": "Native chicken soup is a comforting dish prepared for family meals."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Tagakaulo oral traditions",
+      "description": "Folktales, myths, legends, and oral narratives that preserve ancestral history, spiritual beliefs, and stories explaining nature and tribal customs.",
+      "type": "Folktales, myths, legends, oral narratives",
+      "shortOverview": "Tagakaulo literature preserves ancestral history, spiritual beliefs, and stories explaining nature and tribal customs."
+    }
+  ],
+  "music": [
+    {
+      "name": "Agung",
+      "description": "A large hanging gong used in ceremonies and celebrations.",
+      "function": "Ritual ceremonies, weddings, harvest celebrations, courtship"
+    },
+    {
+      "name": "Kulintang",
+      "description": "A set of small gongs played in ensembles during formal occasions.",
+      "function": "Ritual ceremonies, weddings, harvest celebrations, courtship"
+    },
+    {
+      "name": "Bamboo flutes",
+      "description": "Flutes crafted from bamboo used in informal and leisure music.",
+      "function": "Ritual ceremonies, weddings, harvest celebrations, courtship"
+    },
+    {
+      "name": "Drums",
+      "description": "Traditional drums accompanying other instruments in ceremonies.",
+      "function": "Ritual ceremonies, weddings, harvest celebrations, courtship"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Traditional woven cloth and beadwork",
+      "description": "Tagakaulo textiles use woven natural fibers decorated with colorful embroidery and bead patterns.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Male: woven shirts and trousers",
+      "description": "Traditional male attire of woven fabric, often decorated with embroidery and bead accents.",
+      "category": "attire"
+    },
+    {
+      "name": "Female: colorful skirts and bead-decorated blouses",
+      "description": "Traditional female clothing adorned with colorful embroidery, beads, and brass ornaments.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Ritual dances",
+      "description": "Dances performed during spiritual ceremonies and rituals.",
+      "function": "Harvest rituals, weddings, social gatherings, spiritual ceremonies",
+      "music": "Kulintang ensemble, agung, drums"
+    },
+    {
+      "name": "Courtship dances",
+      "description": "Dances performed during courtship rituals.",
+      "function": "Harvest rituals, weddings, social gatherings, spiritual ceremonies",
+      "music": "Kulintang ensemble, agung, drums"
+    },
+    {
+      "name": "Celebration dances",
+      "description": "Dances performed during festivals and community celebrations.",
+      "function": "Harvest rituals, weddings, social gatherings, spiritual ceremonies",
+      "music": "Kulintang ensemble, agung, drums"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Basket weaving and bead craft",
+      "description": "The Tagakaulo are skilled in basketry, beadwork, wood carving, and bamboo handicrafts used for daily life and ceremonies.",
+      "artForm": "Basket weaving, wood carving, beadwork, bamboo craft",
+      "materials": "Bamboo, rattan, wood, brass, beads"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/tagakaulo.geojson"
 }

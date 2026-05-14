@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Umayamnon"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [125.3167, 8.0333]
+      }
+    }
+  ]
+}

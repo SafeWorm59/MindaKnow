@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ata Manobo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [125.4167, 7.2833]
+      }
+    }
+  ]
+}

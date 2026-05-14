@@ -1,43 +1,79 @@
 ﻿{
-    "name":  "Bukidnon",
-    "classification":  "Lumad",
-    "cluster":  "Manobo Family",
-    "group":  "lumad",
-    "emoji":  "🌄",
-    "overview":  "Detailed profile for Bukidnon is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Bukidnon",
+  "classification": "Lumad",
+  "cluster": "Manobo Family",
+  "group": "lumad",
+  "emoji": "🧩",
+  "overview": "The Bukidnon Manobo refers to various Manobo subgroups living in Bukidnon. They share similar traditions, belief systems, and leadership under datus. Their culture revolves around agriculture, ancestral land, and spiritual practices tied to nature.",
+  "location": "Northern Mindanao (Region X), Bukidnon Province — mountainous interiors, forestlands, plateaus",
+  "population": "Part of the larger Manobo population",
+  "language": {
+    "name": "Bukidnon Manobo (general cluster)",
+    "family": "Austronesian → Philippine → Manobo languages",
+    "dialects": "Matigsalug, Tigwahanon, Umayamnon, Western Bukidnon, Talaandig",
+    "writingSystem": "Primarily oral; now uses Latin alphabet for documentation"
+  },
+  "greetings": {
+    "Mapiya nga adlaw": "Mapiya nga adlaw",
+    "Salamat": "Salamat / Dakal nga salamat",
+    "Yes / No": "Hoo / Dili"
+  },
+  "cuisine": [
+    {
+      "name": "Binaki (Corn Cake)",
+      "description": "A sweet corn delicacy commonly prepared during gatherings and daily snacks.",
+      "type": "Dessert / Snack",
+      "method": "Steaming",
+      "mealCategory": "Merienda",
+      "shortOverview": "A sweet corn delicacy prepared during gatherings and daily snacks."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Ulaging",
+      "description": "Ulaging is a long chant or epic about heroes, love, and adventures. It reflects the tribe’s values, bravery, and way of life.",
+      "type": "Epic",
+      "shortOverview": "A long chant/epic about heroes, bravery, and journeys."
+    }
+  ],
+  "music": [
+    {
+      "name": "Kulintang, drums",
+      "description": "Used in rituals, gatherings, and courtship.",
+      "function": "Rituals, gatherings, courtship"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Binukid weaving",
+      "description": "Bukidnon Manobo weaving uses colorful geometric designs representing nature and community life.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Binukid Traditional Wear",
+      "description": "Bahag with woven sash (male) and woven skirt with embroidered blouse (female). Their attire highlights cultural identity through vibrant woven patterns and handmade accessories.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Binanog-inspired tribal dances",
+      "description": "Celebration, courtship, rituals.",
+      "function": "Celebration, courtship, rituals",
+      "music": "Kulintang, drums, gong rhythms"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Geometric tribal crafts",
+      "description": "Their visual arts include woven crafts and symbolic decorations inspired by daily life and nature.",
+      "artForm": "Weaving, carving, painting",
+      "materials": "Wood, abaca, bamboo, beads"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/bukidnon.geojson"
 }
+

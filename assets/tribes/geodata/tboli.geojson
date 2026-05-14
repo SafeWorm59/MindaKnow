@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tboli"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [124.7100, 6.2200]
+      }
+    }
+  ]
+}

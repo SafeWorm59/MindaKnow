@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Subanon"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [123.4370, 7.8257]
+      }
+    }
+  ]
+}

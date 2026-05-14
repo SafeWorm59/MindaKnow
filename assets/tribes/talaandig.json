@@ -1,43 +1,78 @@
 ﻿{
-    "name":  "Talaandig",
-    "classification":  "Lumad",
-    "cluster":  "Manobo Family",
-    "group":  "lumad",
-    "emoji":  "🎋",
-    "overview":  "Detailed profile for Talaandig is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Talaandig",
+  "classification": "Lumad",
+  "cluster": "Manobo Family",
+  "group": "lumad",
+  "emoji": "🌋",
+  "overview": "The Talaandig are known for their strong artistic traditions, especially in music, dance, and craftsmanship. They actively preserve their culture through community initiatives and continue to practice rituals honoring their ancestral land.",
+  "location": "Bukidnon (Lantapan, Talakag) — mountain slopes of Mt. Kitanglad",
+  "population": "",
+  "language": {
+    "name": "Talaandig",
+    "family": "Austronesian → Manobo languages",
+    "dialects": "Closely related to Binukid",
+    "writingSystem": "Latin alphabet (used in cultural preservation)"
+  },
+  "greetings": {
+    "Mapiya nga adlaw": "Mapiya nga adlaw",
+    "Peace": "Kal peace"
+  },
+  "cuisine": [
+    {
+      "name": "Manok nga Linuto sa Kawayan (Bamboo-cooked Chicken)",
+      "description": "Native chicken cooked inside bamboo with water, ginger, and minimal seasoning. The bamboo enhances the flavor, making it aromatic and natural.",
+      "type": "Meal",
+      "method": "Bamboo cooking, boiling over fire",
+      "mealCategory": "Meal",
+      "shortOverview": "Reflects connection to nature and ancestral cooking practices emphasizing simplicity and sustainability."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Gantangan (oral chants)",
+      "description": "Oral chants and stories used in rituals expressing beliefs, identity, and connection to their ancestors.",
+      "type": "Oral traditions, chants, myths",
+      "shortOverview": "Chants and stories used in ritual contexts."
+    }
+  ],
+  "music": [
+    {
+      "name": "Bamboo instruments, kudlung",
+      "description": "Used in rituals, healing, and storytelling.",
+      "function": "Rituals, healing, storytelling"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Talaandig weaving and beadwork",
+      "description": "Artistic weaving, beadwork, and handmade crafts symbolizing ancestral beliefs and harmony with nature.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Talaandig Traditional Clothing",
+      "description": "Bahag, woven sash, and headpiece (male) and colorful woven skirt, blouse, bead necklaces (female). Often worn during rituals, dances, and celebrations.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Dugso, ritual dances",
+      "description": "Healing, rituals, thanksgiving, and celebrations.",
+      "function": "Healing, rituals, thanksgiving, celebrations",
+      "music": "Bamboo instruments, kudlung, agong"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Talaandig cultural crafts",
+      "description": "Used to preserve cultural identity and traditions.",
+      "artForm": "Painting, carving, beadwork, weaving",
+      "materials": "Wood, brass, beads, bamboo, natural dyes"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/talaandig.geojson"
 }
+

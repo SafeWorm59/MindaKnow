@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Talaandig"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [125.2000, 8.3667]
+      }
+    }
+  ]
+}

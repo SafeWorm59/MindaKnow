@@ -70,5 +70,6 @@
     {"name":"Sakayan","description":"Traditional decorated boat with carved motifs.","artForm":"Wood Carving / Boat Ornamentation"},
     {"name":"Tutup","description":"Circular plate cover from coconut and buri leaves.","artForm":"Basketry / Decorative Craft"}
   ],
-  "quizQuestions":[]
+  "quizQuestions":[],
+  "geojson": "assets/tribes/geodata/tausug.geojson"
 }

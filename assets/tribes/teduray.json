@@ -1,43 +1,115 @@
 ﻿{
-    "name":  "Teduray",
-    "classification":  "Lumad",
-    "cluster":  "Bilic Group",
-    "group":  "lumad",
-    "emoji":  "🌱",
-    "overview":  "Detailed profile for Teduray is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "Teduray",
+  "classification": "Lumad",
+  "cluster": "Bilic Group",
+  "group": "lumad",
+  "emoji": "🌱",
+  "overview": "The Teduray are traditionally agricultural and forest-dwelling communities known for peaceful social systems, weaving, and spiritual traditions.",
+  "location": "Maguindanao del Sur, Sultan Kudarat, Cotabato",
+  "population": "Estimated over 100,000",
+  "language": {
+    "name": "Teduray language",
+    "family": "Austronesian → Manobo-related languages",
+    "dialects": "Several regional dialects",
+    "writingSystem": "Latin alphabet"
+  },
+  "greetings": {
+    "Hello": "Mapiya",
+    "Thank you": "Salamat",
+    "Goodbye": "Paalam"
+  },
+  "cuisine": [
+    {
+      "name": "Root crop dishes",
+      "description": "Traditional dishes made from locally grown root crops.",
+      "type": "Meals",
+      "method": "Boiling, steaming",
+      "mealCategory": "Meals",
+      "shortOverview": "Teduray cuisine depends on farming and gathering forest foods."
+    },
+    {
+      "name": "Rice meals",
+      "description": "Traditional rice-based meals from upland farming.",
+      "type": "Meals",
+      "method": "Boiling, bamboo cooking",
+      "mealCategory": "Meals",
+      "shortOverview": "Rice is a staple of Teduray meals, often prepared with forest vegetables."
+    },
+    {
+      "name": "Forest vegetables",
+      "description": "Vegetables gathered from the surrounding forests.",
+      "type": "Meals",
+      "method": "Boiling, steaming",
+      "mealCategory": "Meals",
+      "shortOverview": "Forest vegetables are gathered and prepared as part of daily meals."
+    }
+  ],
+  "literature": [
+    {
+      "name": "Teduray folk epics",
+      "description": "Oral narratives that teach moral values, ancestral wisdom, and respect for nature.",
+      "type": "Folktales, oral traditions",
+      "shortOverview": "Teduray literature teaches moral values, ancestral wisdom, and respect for nature."
+    }
+  ],
+  "music": [
+    {
+      "name": "Bamboo flutes",
+      "description": "Flutes made from bamboo used in rituals and gatherings.",
+      "function": "Rituals, gatherings, celebrations"
+    },
+    {
+      "name": "Drums",
+      "description": "Traditional drums used in ceremonies.",
+      "function": "Rituals, gatherings, celebrations"
+    },
+    {
+      "name": "Agung",
+      "description": "A large gong used in communal events.",
+      "function": "Rituals, gatherings, celebrations"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "Teduray weaving",
+      "description": "Traditional weaving uses natural fibers with simple but symbolic designs.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Woven skirts",
+      "description": "Traditional woven skirts made from natural fibers.",
+      "category": "attire"
+    },
+    {
+      "name": "Embroidered tops",
+      "description": "Traditional embroidered tops worn during rituals and daily life.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Ritual dances",
+      "description": "Dances performed during healing and spiritual ceremonies.",
+      "function": "Healing, celebration, ritual ceremonies",
+      "music": "Drums and bamboo instruments"
+    },
+    {
+      "name": "Community dances",
+      "description": "Dances performed during community gatherings and celebrations.",
+      "function": "Healing, celebration, ritual ceremonies",
+      "music": "Drums and bamboo instruments"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Basket weaving and carving",
+      "description": "Teduray visual arts focus on bamboo weaving, woodcraft, and practical indigenous crafts.",
+      "artForm": "Basketry, carving, bamboo craft",
+      "materials": "Bamboo, rattan, wood"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/teduray.geojson"
 }

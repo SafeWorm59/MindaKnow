@@ -53,5 +53,6 @@
     {"name":"Ukkil","description":"Floral/leaf-like carvings on house eaves and tools.","artForm":"Decorative Art"},
     {"name":"Sunduk","description":"Wooden grave markers with male/female distinct forms.","artForm":"Woodcarving/Funerary Art"}
   ],
-  "quizQuestions": []
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/jama-mapun.geojson"
 }

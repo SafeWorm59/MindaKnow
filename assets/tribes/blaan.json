@@ -1,43 +1,115 @@
 ﻿{
-    "name":  "B\u0027laan",
-    "classification":  "Lumad",
-    "cluster":  "Bilic Group",
-    "group":  "lumad",
-    "emoji":  "🪡",
-    "overview":  "Detailed profile for B\u0027laan is being prepared.",
-    "location":  "",
-    "population":  "",
-    "language":  {
-                     "name":  "",
-                     "family":  "",
-                     "dialects":  "",
-                     "writingSystem":  ""
-                 },
-    "greetings":  {
-
-                  },
-    "cuisine":  [
-
-                ],
-    "literature":  [
-
-                   ],
-    "music":  [
-
-              ],
-    "textiles":  [
-
-                 ],
-    "attire":  [
-
-               ],
-    "dances":  [
-
-               ],
-    "visualArts":  [
-
-                   ],
-    "quizQuestions":  [
-
-                      ]
+  "name": "B'laan",
+  "classification": "Lumad",
+  "cluster": "Bilic Group",
+  "group": "lumad",
+  "emoji": "🛶",
+  "overview": "The B'laan are one of the largest indigenous groups in Mindanao. They are known for embroidery, brass ornaments, beadwork, and strong warrior traditions.",
+  "location": "South Cotabato, Sarangani, Davao del Sur, General Santos vicinity",
+  "population": "Estimated more than 300,000",
+  "language": {
+    "name": "Blaan language",
+    "family": "Austronesian → South Mindanao languages",
+    "dialects": "Koronadal variant; Sarangani variant",
+    "writingSystem": "Latin alphabet"
+  },
+  "greetings": {
+    "Hello": "Kemusta",
+    "Thank you": "Salamat",
+    "Goodbye": "Farewell / Paalam"
+  },
+  "cuisine": [
+    {
+      "name": "Corn meals",
+      "description": "Traditional corn-based dishes prepared in the uplands.",
+      "type": "Meals",
+      "method": "Roasting, boiling",
+      "mealCategory": "Meals",
+      "shortOverview": "B'laan cuisine reflects upland agriculture and hunting traditions using corn, root crops, and forest ingredients."
+    },
+    {
+      "name": "Smoked meat",
+      "description": "Meat preserved through traditional smoking methods.",
+      "type": "Meals",
+      "method": "Smoking",
+      "mealCategory": "Meals",
+      "shortOverview": "Smoked meat is a staple preserved using traditional smoking techniques."
+    },
+    {
+      "name": "Native chicken dishes",
+      "description": "Dishes prepared from free-roaming native chickens.",
+      "type": "Meals",
+      "method": "Roasting, boiling",
+      "mealCategory": "Meals",
+      "shortOverview": "Native chicken dishes are commonly prepared for celebrations and daily meals."
+    }
+  ],
+  "literature": [
+    {
+      "name": "B'laan heroic chants",
+      "description": "Oral literature centered on ancestral heroes, spirits, warfare, and community values.",
+      "type": "Myths, legends, oral epics",
+      "shortOverview": "Their oral literature centers on ancestral heroes, spirits, warfare, and community values."
+    }
+  ],
+  "music": [
+    {
+      "name": "Agung",
+      "description": "A large hanging gong used in ceremonies and gatherings.",
+      "function": "Rituals, festivals, courtship"
+    },
+    {
+      "name": "Drums",
+      "description": "Traditional drums used in rituals and celebrations.",
+      "function": "Rituals, festivals, courtship"
+    },
+    {
+      "name": "Bamboo flutes",
+      "description": "Flutes crafted from bamboo used in musical traditions.",
+      "function": "Rituals, festivals, courtship"
+    }
+  ],
+  "textiles": [
+    {
+      "name": "B'laan embroidery and weaving",
+      "description": "B'laan textiles are famous for colorful embroidery using beads and intricate geometric designs.",
+      "category": "textile"
+    }
+  ],
+  "attire": [
+    {
+      "name": "Male embroidered jackets",
+      "description": "Traditional male jackets adorned with intricate embroidery symbolizing social identity, bravery, and artistry.",
+      "category": "attire"
+    },
+    {
+      "name": "Female woven dresses",
+      "description": "Traditional female woven dresses symbolizing social identity, bravery, and artistry.",
+      "category": "attire"
+    }
+  ],
+  "dances": [
+    {
+      "name": "Warrior dances",
+      "description": "Dances depicting warrior traditions and bravery.",
+      "function": "Rituals, celebrations, social gatherings",
+      "music": "Drums and agung"
+    },
+    {
+      "name": "Courtship dances",
+      "description": "Dances performed during courtship rituals.",
+      "function": "Rituals, celebrations, social gatherings",
+      "music": "Drums and agung"
+    }
+  ],
+  "visualArts": [
+    {
+      "name": "Embroidery and brass craft",
+      "description": "B'laan visual arts include decorated clothing, bead ornaments, brass accessories, and woven crafts.",
+      "artForm": "Embroidery, beadwork, metal craft",
+      "materials": "Beads, brass, cloth, bamboo"
+    }
+  ],
+  "quizQuestions": [],
+  "geojson": "assets/tribes/geodata/blaan.geojson"
 }

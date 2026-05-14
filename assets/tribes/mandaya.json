@@ -37,7 +37,8 @@
     "visualArts":  [
 
                    ],
-    "quizQuestions":  [
+"quizQuestions":  [
 
-                      ]
+                       ],
+  "geojson": "assets/tribes/geodata/mandaya.geojson"
 }

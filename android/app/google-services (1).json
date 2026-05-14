@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "993936194006",
+    "project_id": "mindaknow-39df1",
+    "storage_bucket": "mindaknow-39df1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:993936194006:android:b2c9e4bcdee29de38b8c77",
+        "android_client_info": {
+          "package_name": "com.example.mindaknow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUAJajjVjDE7JtOLrROVfxGtRXHZyhprE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

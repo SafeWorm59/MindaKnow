@@ -38,7 +38,6 @@ class _SplashScreenState extends State<SplashScreen>
     Future.delayed(const Duration(milliseconds: 2200), () async {
       if (!mounted) return;
 
-      // New user → onboarding, returning user → home
       final data = await UserDataService.loadUserData();
       if (!mounted) return;
 
@@ -72,55 +71,31 @@ class _SplashScreenState extends State<SplashScreen>
                 scale: _scaleAnimation,
                 child: FadeTransition(
                   opacity: _opacityAnimation,
-                  child: Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      gradient: AppTheme.maroonGradient,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppTheme.primary.withValues(alpha: 0.4),
-                          blurRadius: 24,
-                          spreadRadius: 0,
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.language_rounded,
-                      size: 92,
-                      color: Colors.white,
-                    ),
+                  child: Image.asset(
+                    'assets/images/MindaKnow Logo.png',
+                    width: 310,
+                    height: 310,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),
+
               const SizedBox(height: 24),
+
               FadeTransition(
                 opacity: _opacityAnimation,
-                child: Column(
-                  children: [
-                    Text(
-                      'MindaKnow',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(
-                            color: AppTheme.primary,
-                            letterSpacing: -0.5,
-                          ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Discover the heart of Mindanao culture',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppTheme.mutedForeground,
-                            fontWeight: FontWeight.w600,
-                          ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                child: Text(
+                  'Discover the heart of Mindanao culture',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppTheme.mutedForeground,
+                        fontWeight: FontWeight.w600,
+                      ),
+                  textAlign: TextAlign.center,
                 ),
               ),
+
               const SizedBox(height: 24),
+
               FadeTransition(
                 opacity: _opacityAnimation,
                 child: SizedBox(
@@ -128,7 +103,8 @@ class _SplashScreenState extends State<SplashScreen>
                   height: 28,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.6,
-                    valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                    valueColor:
+                        AlwaysStoppedAnimation<Color>(AppTheme.primary),
                   ),
                 ),
               ),

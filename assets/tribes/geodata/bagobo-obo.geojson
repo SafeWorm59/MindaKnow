@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bagobo-Obo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [125.2167, 6.7833]
+      }
+    }
+  ]
+}

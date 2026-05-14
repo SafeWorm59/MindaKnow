@@ -1,7 +1,12 @@
-# TODO - Fix build errors (tribe_detail_screen)
+# TODO
 
-- [ ] Diagnose compilation errors in lib/pages/tribe_detail_screen.dart
-- [ ] Repair widget-tree syntax (missing/extra braces/parentheses) causing cascading parser errors
-- [ ] Re-run `flutter run -d chrome --debug` (or `flutter analyze`) to confirm the file compiles
-- [ ] If additional errors appear in dependent files, fix them and repeat
+## Quiz: slot-machine tribe selection
+- [x] Inspect current tribe roll + quiz render logic in `lib/pages/quiz_screen.dart`
+- [x] Lock tribe id / tribe data during rolling to prevent flicker
+- [x] Replace current reel implementation with `AnimationController` + easing (1.5–2s) 
+- [x] Ensure questions/choices are hidden while rolling
+- [x] Generate questions only after tribe is finalized
+- [ ] Verify on device/emulator
+- [ ] Run `flutter analyze`
+
 

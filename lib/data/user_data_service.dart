@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'firebase_service.dart';
 
 // User data keys
 class UserKeys {
@@ -91,17 +93,71 @@ class UserData {
       );
 }
 
-// User data service
+// User data service with Firebase sync
 class UserDataService {
   static SharedPreferences? _prefs;
+  static final FirebaseService _firebaseService = FirebaseService();
+  
+  static bool _isFirebaseInitialized = false;
 
   static Future<SharedPreferences> get prefs async {
     _prefs ??= await SharedPreferences.getInstance();
     return _prefs!;
   }
 
-  // Load user data
+  // Initialize Firebase service
+  static Future<void> initializeFirebase() async {
+    if (!_isFirebaseInitialized) {
+      // Firebase is initialized in main.dart
+      _isFirebaseInitialized = true;
+    }
+  }
+
+  // Load user data - tries Firebase first, then local storage
   static Future<UserData> loadUserData() async {
+    // Try to load from Firebase first if user is authenticated
+    if (_isFirebaseInitialized) {
+      final user = _firebaseService.currentUser;
+      if (user != null) {
+        try {
+          final firebaseData = await _firebaseService.loadUserDataFromFirestore();
+          if (firebaseData != null) {
+            // Also save to local storage for offline access
+            await _saveToLocalStorage(firebaseData);
+            return firebaseData;
+          }
+        } catch (e) {
+          // If Firebase fails, fall back to local storage
+          debugPrint('Firebase load failed: $e');
+        }
+      }
+    }
+    
+    // Fall back to local storage
+    return await _loadFromLocalStorage();
+  }
+
+  // Save user data - saves to both Firebase and local storage
+  static Future<void> saveUserData(UserData data) async {
+    // Save to local storage first
+    await _saveToLocalStorage(data);
+    
+    // Then save to Firebase if user is authenticated
+    if (_isFirebaseInitialized) {
+      final user = _firebaseService.currentUser;
+      if (user != null) {
+        try {
+          await _firebaseService.saveUserDataToFirestore(data);
+        } catch (e) {
+          debugPrint('Firebase save failed: $e');
+          // Local storage save still succeeded above
+        }
+      }
+    }
+  }
+
+  // Load from local storage (SharedPreferences)
+  static Future<UserData> _loadFromLocalStorage() async {
     final p = await prefs;
     
     // Try to load from JSON string
@@ -129,8 +185,8 @@ class UserDataService {
     );
   }
 
-  // Save user data
-  static Future<void> saveUserData(UserData data) async {
+  // Save to local storage (SharedPreferences)
+  static Future<void> _saveToLocalStorage(UserData data) async {
     final p = await prefs;
     
     // Save as JSON string for efficiency
@@ -241,9 +297,37 @@ class UserDataService {
     };
   }
 
-  // Clear all data (logout)
-  static Future<void> clearData() async {
-    final p = await prefs;
-    await p.clear();
+   // Clear all data (logout) - clears both Firebase and local storage
+   static Future<void> clearData() async {
+     // Clear local storage
+     final p = await prefs;
+     await p.clear();
+
+     // Clear Firebase data if user is authenticated
+     if (_isFirebaseInitialized) {
+       final user = _firebaseService.currentUser;
+       if (user != null) {
+         try {
+           await _firebaseService.deleteUserData();
+         } catch (e) {
+           debugPrint('Firebase clear failed: $e');
+         }
+       }
+     }
+   }
+
+  // Sync local data with Firebase (manual sync)
+  static Future<void> syncWithFirebase() async {
+    if (_isFirebaseInitialized) {
+      await _firebaseService.syncUserData();
+    }
+  }
+
+  // Listen to real-time updates from Firebase
+  static Stream<UserData?> listenToFirebaseUpdates() {
+    if (_isFirebaseInitialized) {
+      return _firebaseService.listenToUserData();
+    }
+    return const Stream.empty();
   }
 }

@@ -183,41 +183,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildHeader() {
-    return Center(
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              gradient: AppTheme.maroonGradient,
-              shape: BoxShape.circle,
-              boxShadow: [AppTheme.tribalShadow],
-            ),
-            child: const Icon(Icons.language_rounded, size: 52, color: Colors.white),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'Welcome to MindaKnow! 👋',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppTheme.primary,
-                  fontWeight: FontWeight.w900,
-                ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            "Let's personalize your cultural journey.",
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppTheme.mutedForeground,
-                  fontWeight: FontWeight.w600,
-                ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
+ Widget _buildHeader() {
+  return Center(
+    child: Column(
+      children: [
+        Image.asset(
+          'assets/images/MindaKnow Logo.png',
+          width: 310, // adjust freely
+          height: 310,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.high,
+        ),
+
+        const SizedBox(height: 16),
+
+        Text(
+          'Discover Mindanao Tribes',
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                color: AppTheme.primary,
+                fontWeight: FontWeight.w900,
+              ),
+          textAlign: TextAlign.center,
+        ),
+
+        const SizedBox(height: 6),
+
+        Text(
+          "Let's personalize your cultural journey.",
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AppTheme.mutedForeground,
+                fontWeight: FontWeight.w600,
+              ),
+          textAlign: TextAlign.center,
+        ),
+      ],
+    ),
+  );
+}
 
   Widget _buildNameField() {
     return Column(
@@ -664,7 +666,7 @@ class _IslandButtonState extends State<_IslandButton> {
                   child: Image.asset(
                     'assets/images/island-map/ph-${widget.islandId}.png',
                     fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (_, _, _) => Container(
                       decoration: BoxDecoration(
                         color: widget.color.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(12),
