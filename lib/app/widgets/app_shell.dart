@@ -75,46 +75,25 @@ class AppDrawer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Logo section
-            Container(
-              padding: const EdgeInsets.all(20),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                gradient: AppTheme.maroonGradient,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      'assets/images/App Icon.png',
-                      width: 56,
-                      height: 56,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-
-                  Image.asset(
-                    'assets/images/MindaKnow Vector.png',
-                    width: 140,
-                    height: 40,
-                    fit: BoxFit.contain,
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  Text(
-                    'Discover Mindanao Tribes',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.8),
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+             // Logo section
+             Container(
+               padding: const EdgeInsets.all(20),
+               width: double.infinity,
+               decoration: BoxDecoration(
+                 color: Colors.white,
+               ),
+               child: Column(
+                 crossAxisAlignment: CrossAxisAlignment.center,
+                 children: [
+                   Image.asset(
+                     'assets/images/MindaKnow Vector.png',
+                     width: 200,
+                     height: 60,
+                     fit: BoxFit.contain,
+                   ),
+                 ],
+               ),
+             ),
 
             Expanded(
               child: ListView(

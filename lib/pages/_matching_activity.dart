@@ -34,6 +34,12 @@ class MatchingActivityState extends State<MatchingActivity> {
   late List<GlobalKey> leftDotKeys;
   late List<GlobalKey> rightDotKeys;
 
+  // Feedback state: which left/right indices are correct or wrong after answering
+  final Set<int> _correctLeftIndices = {};
+  final Set<int> _wrongLeftIndices = {};
+  final Set<int> _correctRightIndices = {};
+  final Set<int> _wrongRightIndices = {};
+
   @override
   void didUpdateWidget(covariant MatchingActivity oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -97,13 +103,26 @@ class MatchingActivityState extends State<MatchingActivity> {
 
   bool get isComplete => pairs.isNotEmpty && leftToRight.length == pairs.length;
 
-void _checkComplete() {
+  void _checkComplete() {
     if (isComplete && !widget.answered) {
       widget.setAnswered(true);
       int correct = 0;
+      _correctLeftIndices.clear();
+      _wrongLeftIndices.clear();
+      _correctRightIndices.clear();
+      _wrongRightIndices.clear();
       for (int left = 0; left < pairs.length; left++) {
         final right = leftToRight[left];
-        if (right != null && rightOrder[right] == left) correct++;
+        if (right != null) {
+          if (rightOrder[right] == left) {
+            correct++;
+            _correctLeftIndices.add(left);
+            _correctRightIndices.add(right);
+          } else {
+            _wrongLeftIndices.add(left);
+            _wrongRightIndices.add(right);
+          }
+        }
       }
       Future.delayed(const Duration(milliseconds: 800), () {
         if (pairs.isNotEmpty) {
@@ -116,8 +135,6 @@ void _checkComplete() {
   }
 
   void _startPan(int index, Offset startPosition) {
-    // Always set panning state, even if position calculation fails
-    // The position will be calculated on the first pan update
     setState(() {
       isPanning = true;
       panningLeft = index;
@@ -135,13 +152,12 @@ void _checkComplete() {
   void _endPan() {
     if (!isPanning || panEnd == null) return;
 
-    // Check if panEnd is near a right dot
     int? targetIndex;
     for (int i = 0; i < pairs.length; i++) {
       final dotPos = _dotPosition(rightDotKeys[i]);
       if (dotPos != null) {
         final distance = (panEnd! - dotPos).distance;
-        if (distance < 30) { // threshold for snapping
+        if (distance < 30) {
           targetIndex = i;
           break;
         }
@@ -243,7 +259,7 @@ void _checkComplete() {
                   children: [
                     CustomPaint(
                       size: Size(constraints.maxWidth, constraints.maxHeight),
-                      painter: MatchLinePainter(connections: _connections),
+                      painter: MatchLinePainter(connections: _connections, answered: widget.answered),
                     ),
                     Row(
                       children: [
@@ -252,76 +268,123 @@ void _checkComplete() {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: List.generate(
                               pairs.length,
-                              (i) => SizedBox(
-                                height: 68,
-                                child: Row(
-children: [
-                                       Expanded(
+                              (i) {
+                                final isCorrect = widget.answered && _correctLeftIndices.contains(i);
+                                final isWrong = widget.answered && _wrongLeftIndices.contains(i);
+                                return SizedBox(
+                                  height: 68,
+                                  child: Row(
+                                    children: [
+                                      Expanded(
                                         child: Container(
-                                            padding: const EdgeInsets.all(14),
+                                          padding: const EdgeInsets.all(14),
                                           decoration: BoxDecoration(
-                                           color: AppTheme.primary.withValues(alpha: 0.06),
-                                           borderRadius: BorderRadius.circular(16),
-                                           border: Border.all(color: AppTheme.border),
-                                         ),
-                                         alignment: Alignment.center,
-                                         child: Text(
-                                           pairs[i][0],
-                                           style: Theme.of(context)
-                                               .textTheme
-                                               .titleMedium,
-                                           textAlign: TextAlign.center,
-                                           maxLines: 2,
-                                           overflow: TextOverflow.ellipsis,
-                                         ),
-                                       ),
-                                     ),
-                                     const SizedBox(width: 12),
-                                     GestureDetector(
-                                       behavior: HitTestBehavior.translucent,
-                                       onPanStart: (details) {
-                                         Offset localPos;
-                                         final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
-                                         if (stackBox != null) {
-                                           localPos = stackBox.globalToLocal(details.globalPosition);
-                                         } else {
-                                           // Fallback: use global position as-is
-                                           localPos = details.globalPosition;
-                                         }
-                                         _startPan(i, localPos);
-                                       },
-                                       onPanUpdate: (details) {
-                                         final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
-                                         if (stackBox != null) {
-                                           _updatePan(stackBox.globalToLocal(details.globalPosition));
-                                         } else {
-                                           _updatePan(details.globalPosition);
-                                         }
-                                       },
-                                       onPanEnd: (_) => _endPan(),
-                                       child: Container(
-                                         key: leftDotKeys[i],
-                                         width: 28,
-                                         height: 28,
-decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: leftToRight.containsKey(i)
-                                                ? Colors.green
-                                                : AppTheme.border,
-                                            width: 2,
+                                            color: isCorrect
+                                                ? Colors.green.withValues(alpha: 0.8)
+                                                : isWrong
+                                                    ? Colors.red.withValues(alpha: 0.8)
+                                                    : AppTheme.primary.withValues(alpha: 0.06),
+                                            borderRadius: BorderRadius.circular(16),
+                                            border: Border.all(
+                                              color: isCorrect
+                                                  ? Colors.green
+                                                  : isWrong
+                                                      ? Colors.red
+                                                      : AppTheme.border,
+                                            ),
                                           ),
-                                          color: leftToRight.containsKey(i)
-                                              ? Colors.green.withValues(alpha: 0.35)
-                                              : isPanning && panningLeft == i
-                                                  ? AppTheme.primary
-                                                  : Colors.transparent,
+                                          alignment: Alignment.center,
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  pairs[i][0],
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .titleMedium
+                                                      ?.copyWith(
+                                                        color: isCorrect || isWrong
+                                                            ? Colors.white
+                                                            : null,
+                                                      ),
+                                                  textAlign: TextAlign.center,
+                                                  maxLines: 2,
+                                                  overflow: TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                              if (isCorrect)
+                                                const Padding(
+                                                  padding: EdgeInsets.only(left: 8),
+                                                  child: Icon(Icons.check, color: Colors.white, size: 20),
+                                                ),
+                                              if (isWrong)
+                                                const Padding(
+                                                  padding: EdgeInsets.only(left: 8),
+                                                  child: Icon(Icons.close, color: Colors.white, size: 20),
+                                                ),
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ),
+                                      const SizedBox(width: 12),
+                                      GestureDetector(
+                                        behavior: HitTestBehavior.translucent,
+                                        onPanStart: (details) {
+                                          Offset localPos;
+                                          final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
+                                          if (stackBox != null) {
+                                            localPos = stackBox.globalToLocal(details.globalPosition);
+                                          } else {
+                                            localPos = details.globalPosition;
+                                          }
+                                          _startPan(i, localPos);
+                                        },
+                                        onPanUpdate: (details) {
+                                          final RenderBox? stackBox = stackKey.currentContext?.findRenderObject() as RenderBox?;
+                                          if (stackBox != null) {
+                                            _updatePan(stackBox.globalToLocal(details.globalPosition));
+                                          } else {
+                                            _updatePan(details.globalPosition);
+                                          }
+                                        },
+                                        onPanEnd: (_) => _endPan(),
+                                        child: Container(
+                                          key: leftDotKeys[i],
+                                          width: 28,
+                                          height: 28,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color: widget.answered
+                                                  ? (_correctLeftIndices.contains(i)
+                                                      ? Colors.green
+                                                      : _wrongLeftIndices.contains(i)
+                                                          ? Colors.red
+                                                          : AppTheme.border)
+                                                  : leftToRight.containsKey(i)
+                                                      ? Colors.green
+                                                      : AppTheme.border,
+                                              width: 2,
+                                            ),
+                                            color: widget.answered
+                                                ? (_correctLeftIndices.contains(i)
+                                                    ? Colors.green.withValues(alpha: 0.8)
+                                                    : _wrongLeftIndices.contains(i)
+                                                        ? Colors.red.withValues(alpha: 0.8)
+                                                        : Colors.transparent)
+                                                : leftToRight.containsKey(i)
+                                                    ? Colors.green.withValues(alpha: 0.35)
+                                                    : isPanning && panningLeft == i
+                                                        ? AppTheme.primary
+                                                        : Colors.transparent,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
                             ),
                           ),
                         ),
@@ -333,6 +396,8 @@ decoration: BoxDecoration(
                               pairs.length,
                               (i) {
                                 final isConnected = leftToRight.values.contains(i);
+                                final isCorrect = widget.answered && _correctRightIndices.contains(i);
+                                final isWrong = widget.answered && _wrongRightIndices.contains(i);
                                 return SizedBox(
                                   height: 68,
                                   child: Row(
@@ -346,14 +411,22 @@ decoration: BoxDecoration(
                                           decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             border: Border.all(
-                                              color: isConnected
+                                              color: isCorrect
                                                   ? Colors.green
-                                                  : AppTheme.border,
+                                                  : isWrong
+                                                      ? Colors.red
+                                                      : isConnected
+                                                          ? Colors.green
+                                                          : AppTheme.border,
                                               width: 2,
                                             ),
-                                            color: isConnected
-                                                ? Colors.green.withValues(alpha: 0.35)
-                                                : Colors.transparent,
+                                            color: isCorrect
+                                                ? Colors.green.withValues(alpha: 0.8)
+                                                : isWrong
+                                                    ? Colors.red.withValues(alpha: 0.8)
+                                                    : isConnected
+                                                        ? Colors.green.withValues(alpha: 0.35)
+                                                        : Colors.transparent,
                                           ),
                                         ),
                                       ),
@@ -362,19 +435,51 @@ decoration: BoxDecoration(
                                         child: Container(
                                           padding: const EdgeInsets.all(14),
                                           decoration: BoxDecoration(
-                                            color: AppTheme.primary.withValues(alpha: 0.06),
+                                            color: isCorrect
+                                                ? Colors.green.withValues(alpha: 0.8)
+                                                : isWrong
+                                                    ? Colors.red.withValues(alpha: 0.8)
+                                                    : AppTheme.primary.withValues(alpha: 0.06),
                                             borderRadius: BorderRadius.circular(16),
-                                            border: Border.all(color: AppTheme.border),
+                                            border: Border.all(
+                                              color: isCorrect
+                                                  ? Colors.green
+                                                  : isWrong
+                                                      ? Colors.red
+                                                      : AppTheme.border,
+                                            ),
                                           ),
                                           alignment: Alignment.center,
-                                          child: Text(
-                                            pairs[rightOrder[i]][1],
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium,
-                                            textAlign: TextAlign.center,
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  pairs[rightOrder[i]][1],
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .titleMedium
+                                                      ?.copyWith(
+                                                        color: isCorrect || isWrong
+                                                            ? Colors.white
+                                                            : null,
+                                                      ),
+                                                  textAlign: TextAlign.center,
+                                                  maxLines: 2,
+                                                  overflow: TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                              if (isCorrect)
+                                                const Padding(
+                                                  padding: EdgeInsets.only(left: 8),
+                                                  child: Icon(Icons.check, color: Colors.white, size: 20),
+                                                ),
+                                              if (isWrong)
+                                                const Padding(
+                                                  padding: EdgeInsets.only(left: 8),
+                                                  child: Icon(Icons.close, color: Colors.white, size: 20),
+                                                ),
+                                            ],
                                           ),
                                         ),
                                       ),
@@ -412,17 +517,18 @@ class MatchConnection {
 
 class MatchLinePainter extends CustomPainter {
   final List<MatchConnection> connections;
+  final bool answered;
 
-  MatchLinePainter({required this.connections});
+  MatchLinePainter({required this.connections, required this.answered});
 
   @override
   void paint(Canvas canvas, Size size) {
     for (final connection in connections) {
       final paint = Paint()
-        ..strokeWidth = 6 // thicker line
+        ..strokeWidth = 6
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
-        ..color = connection.isCorrect ? Colors.green : AppTheme.primary;
+        ..color = connection.isCorrect ? Colors.green : (answered ? Colors.red : AppTheme.primary);
 
       final path = Path()
         ..moveTo(connection.start.dx, connection.start.dy)
